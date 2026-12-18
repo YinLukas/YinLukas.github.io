@@ -446,6 +446,13 @@
   }
   .detail-video.wide video{aspect-ratio:16/9}
   .detail-video.sim video{aspect-ratio:854/702}
+  /* side-by-side portrait clips (real car + simulation) */
+  .video-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:14px 0 8px}
+  .video-pair .detail-video{margin:0}
+  .video-pair video{width:min(100%,440px);margin:0 auto}
+  .detail-video.tall video{aspect-ratio:720/908}
+  .detail-video.near-square video{aspect-ratio:720/800}
+  @media (max-width:640px){ .video-pair{grid-template-columns:1fr} }
   .detail-figure .zoom{
     display:block;width:100%;padding:10px;background:#fffdf8;cursor:zoom-in;
     border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
@@ -626,19 +633,19 @@
         </figure>
       </div>
       <figure class="polaroid ph-main">
-        <img src="assets/6665272a14.jpg" alt="Lukas standing by the sea in Barcelona at sunset, wearing a sage-green sweatshirt" />
+        <img src="assets/6caa0af7c4.jpg" alt="Lukas standing by the sea in Barcelona at sunset, wearing a sage-green sweatshirt" />
         <figcaption>Barcelona, by the sea at sunset</figcaption>
       </figure>
       <figure class="polaroid ph-ny">
-        <img src="assets/e0fe07f24b.jpg" alt="Lukas in a long coat and knit hat in Times Square, New York, at night" loading="lazy" />
+        <img src="assets/2c9a46b666.jpg" alt="Lukas in a long coat and knit hat in Times Square, New York, at night" loading="lazy" />
         <figcaption>New York</figcaption>
       </figure>
       <figure class="polaroid ph-london">
-        <img src="assets/7d382cd981.jpg" alt="Lukas taking a selfie with Big Ben and Westminster Bridge in London behind him" loading="lazy" />
+        <img src="assets/adcaa564ba.jpg" alt="Lukas taking a selfie with Big Ben and Westminster Bridge in London behind him" loading="lazy" />
         <figcaption>London</figcaption>
       </figure>
       <figure class="polaroid ph-paris">
-        <img src="assets/2ea7a37ebc.jpg" alt="Lukas leaning on a marble balustrade inside the ornate Palais Garnier opera house in Paris" loading="lazy" />
+        <img src="assets/1e8d9f67d9.jpg" alt="Lukas leaning on a marble balustrade inside the ornate Palais Garnier opera house in Paris" loading="lazy" />
         <figcaption>Paris</figcaption>
       </figure>
     </div>
@@ -654,7 +661,7 @@
     <div class="edu-grid">
       <article class="edu">
         <div class="edu-head">
-          <span class="edu-logo"><img class="logo-penn" src="assets/c23752baa2.svg" alt="University of Pennsylvania logo" /></span>
+          <span class="edu-logo"><img class="logo-penn" src="assets/90a737b765.svg" alt="University of Pennsylvania logo" /></span>
           <figure class="edu-flag flag-us" role="img" aria-label="Hand-drawn flag of the United States">
             <svg viewBox="0 0 120 82" aria-hidden="true">
               <path d="M8 11 Q38 6 66 9 T112 8 L111 70 Q80 74 52 70 T9 71 Z" fill="#fdf6ea"/>
@@ -690,7 +697,7 @@
       </article>
       <article class="edu sage">
         <div class="edu-head">
-          <span class="edu-logo"><img class="logo-tum" src="assets/2910611020.svg" alt="Technical University of Munich (TUM) logo" /></span>
+          <span class="edu-logo"><img class="logo-tum" src="assets/465ea378a2.svg" alt="Technical University of Munich (TUM) logo" /></span>
           <figure class="edu-flag flag-de" role="img" aria-label="Hand-drawn flag of Germany">
             <svg viewBox="0 0 120 82" aria-hidden="true">
               <path d="M8 10 Q38 5 66 8 T112 9 L111 29 Q80 25 52 28 T9 30 Z" fill="#3a3436"/>
@@ -905,8 +912,8 @@ var ENTRIES = [
     when:'May – Aug 2026 · Beijing, China',
     title:'Xiaoyubot Technology Co., Ltd. — Robotics Motion Control Algorithm Intern',
     org:'AI Department · UR12e welding robot perception-to-motion-control pipeline',
-    company:{logo:'assets/0483333ebf.webp', alt:'Xiaoyubot logo', label:'Customer case study', url:'https://www.xiaoyubot.com/en/customer-cases/beipao'},
-    img:{src:'assets/246f7c1870.jpg', alt:'A UR welding robot arm welding with bright sparks flying in a dark factory', pos:'50% 50%'},
+    company:{logo:'assets/6984ea257b.webp', alt:'Xiaoyubot logo', label:'Customer case study', url:'https://www.xiaoyubot.com/en/customer-cases/beipao'},
+    img:{src:'assets/619658212a.jpg', alt:'A UR welding robot arm welding with bright sparks flying in a dark factory', pos:'50% 50%'},
     desc:'Led the perception and motion-control rebuild for a UR12e welding robot: developed an MPPI-based real-time obstacle-avoidance algorithm, reaching a 93% success rate in lab testing, with the feature now live in the factory. Also contributed to Diffusion Policy weld-pose generation (95% on existing data) and built a WBC framework for external-axis coordinated welding. Demo video and MPPI deep-dive inside.',
     tags:['MPPI','Real-time obstacle avoidance','Diffusion Policy','WBC','CuRobo'],
     bg:'Industrial welding asks a lot of a robot — perception, obstacle avoidance, and end-effector precision all have to hold up on a real production line. This internship centered on a UR12e welding robot, with the goal of rebuilding its perception and motion-control system and getting the new capability actually deployed in the factory.',
@@ -921,7 +928,7 @@ var ENTRIES = [
     detailHTML: `
       <h3 id="xy-video" tabindex="-1">Demo video</h3>
       <figure class="detail-video wide">
-        <video controls playsinline preload="metadata" poster="assets/50f1b0e3bc.jpg" src="assets/1346e8adf3.mp4" aria-label="Demo video: welding robot arm threading between steel plates with real-time dynamic obstacle avoidance on the production cell"></video>
+        <video controls playsinline preload="metadata" poster="assets/0eec4c25a3.jpg" src="assets/b7cdb70640.mp4" aria-label="Demo video: welding robot arm threading between steel plates with real-time dynamic obstacle avoidance on the production cell"></video>
         <figcaption>Real-time dynamic obstacle avoidance on the production welding cell (footage from Xiaoyubot's Beipao customer case, trimmed and cleaned for this page).</figcaption>
       </figure>
       <h3 id="xy-mppi" tabindex="-1">MPPI — real-time obstacle avoidance</h3>
@@ -949,7 +956,7 @@ var ENTRIES = [
       <h3 id="xy-diffusion" tabindex="-1">Diffusion Policy — weld-torch pose adjustment</h3>
       <p>MPPI gets the arm to the weld safely; a second learned component decides <strong>how the torch should be angled once it is there</strong>. I helped design this diffusion model for weld-pose planning during the weld-seam search stage, and contributed to the offline batch data generation behind it.</p>
       <figure class="detail-video sim">
-        <video controls playsinline preload="metadata" poster="assets/cde25de739.jpg" src="assets/458672f2db.mp4" aria-label="Simulation playback of generated torch-pose candidates over the workpiece point cloud, with candidate orientations shown in blue"></video>
+        <video controls playsinline preload="metadata" poster="assets/52062f95d0.jpg" src="assets/db5b2ac992.mp4" aria-label="Simulation playback of generated torch-pose candidates over the workpiece point cloud, with candidate orientations shown in blue"></video>
         <figcaption>Simulation playback of generated torch-pose candidates over the workpiece point cloud (green), with candidate orientations shown in blue.</figcaption>
       </figure>
       <h4>The problem: the theoretically ideal angle is often not executable</h4>
@@ -974,7 +981,7 @@ var ENTRIES = [
     when:'Jan – Apr 2025 · Munich, Germany',
     title:'TEnergie Service GmbH — Electrical / Logistics Intern',
     org:'After-sales service team · Sungrow SHRT solar inverters',
-    company:{logo:'assets/46426f9cd9.png', alt:'TEnergie Service logo', label:'Company website', url:'https://tenergie-service.de/en/uber-uns/'},
+    company:{logo:'assets/64d06d21dc.png', alt:'TEnergie Service logo', label:'Company website', url:'https://tenergie-service.de/en/uber-uns/'},
     desc:'Fault diagnosis and repair of Sungrow SHRT solar inverters, insulation and high-voltage testing, firmware upgrades, and 2,000+ inspection and repair reports organized in Odoo ERP.',
     tags:['Fault diagnosis','Electrical testing','Firmware','Odoo ERP'],
     bg:'An engineering internship during my Munich bachelor\u2019s, joining the after-sales service team working on Sungrow SHRT solar inverters — inspection, repair, and data archiving. A stretch where electrical-engineering fundamentals met real products and real processes.',
@@ -990,14 +997,14 @@ var ENTRIES = [
     when:'Sep 2026 – present · University of Pennsylvania',
     title:'Terrain-Aware Humanoid Walking over Stairs and Hurdles',
     org:'MEAM 5170 group project (Group 10, with Janet Shen and Junjian Hu) · OpenLoong platform',
-    img:{src:'assets/596ebed7f7.jpg', alt:'Simulation of a humanoid robot stepping over an orange obstacle block', pos:'36% 50%'},
+    img:{src:'assets/956289486a.jpg', alt:'Simulation of a humanoid robot stepping over an orange obstacle block', pos:'36% 50%'},
     desc:'Terrain-aware MPC + WBC control on the OpenLoong humanoid, validated on a full MuJoCo course — stair ascent and descent plus hurdle crossing, completed with no detected fall. Demo video and control diagrams inside.',
     tags:['MPC','WBC','MuJoCo','Pinocchio','OpenLoong'],
     bg:'Walking a humanoid over complex terrain means handling center-of-mass dynamics, contact-force distribution, and whole-body coordination all at once — and the right strategy changes with every step. For our MEAM 5170 group project, we built a terrain-aware control stack on the OpenLoong platform and validated it on a full MuJoCo course: up a flight of stairs, across a summit platform, back down, and over a series of hurdles.',
     detailHTML: `
       <h3>Demo video</h3>
       <figure class="detail-video">
-        <video controls playsinline preload="metadata" poster="assets/c88f5e4ea4.jpg" src="assets/5022715fad.mp4" aria-label="Demo video: OpenLoong humanoid walking up and down stairs and crossing hurdles in MuJoCo"></video>
+        <video controls playsinline preload="metadata" poster="assets/3bbf0d7951.jpg" src="assets/2e0d4ee4fc.mp4" aria-label="Demo video: OpenLoong humanoid walking up and down stairs and crossing hurdles in MuJoCo"></video>
         <figcaption>Full-course demo: stair ascent/descent and hurdle crossing in MuJoCo.</figcaption>
       </figure>
       <h3>Control architecture</h3>
@@ -1019,16 +1026,16 @@ var ENTRIES = [
       </ul>
       <p>Projecting each task into the null space of the ones above it yields the desired accelerations. We then check whether the resulting floating-base acceleration and velocity, combined with the MPC's optimized contact forces, are consistent with the robot's <strong>full dynamics</strong>. If they are not, a QP jointly re-adjusts the floating-base acceleration and the contact forces under floating-base dynamics, normal-force constraints, the friction cone, and full-dynamics consistency. Finally, joint torques are computed from the adjusted solution (inverse kinematics / inverse dynamics) and executed through a PVT (position–velocity–torque) joint servo in MuJoCo.</p>
       <figure class="detail-figure">
-        <button type="button" class="zoom" data-zoom="assets/62f4583a23.png" aria-label="Enlarge the control architecture diagram">
-          <img src="assets/62f4583a23.png" alt="Control architecture diagram: CoM, swing-foot, and gait references feed an MPC contact-force planner and a WBC whole-body coordinator, whose joint commands drive a PVT servo on the humanoid in MuJoCo" loading="lazy" />
+        <button type="button" class="zoom" data-zoom="assets/39bbdbda5a.png" aria-label="Enlarge the control architecture diagram">
+          <img src="assets/39bbdbda5a.png" alt="Control architecture diagram: CoM, swing-foot, and gait references feed an MPC contact-force planner and a WBC whole-body coordinator, whose joint commands drive a PVT servo on the humanoid in MuJoCo" loading="lazy" />
         </button>
         <figcaption>Terrain-aware locomotion stack — MPC contact-force planning, WBC whole-body coordination, PVT joint servo. Tap to enlarge.</figcaption>
       </figure>
       <h3>Terrain-aware state machine</h3>
       <p>A terrain oracle in MuJoCo provides noiseless geometry — step heights and hurdle bounds — to an obstacle-aware planner that switches control modes by terrain. Stair ascent runs a dedicated ascent MPC + WBC; on flat ground and the summit platform, the native OpenLoong controller takes over; descent lowers the pelvis early before stepping down. At a hurdle, the robot slows and aligns, then pauses the MPC and crosses foot by foot under direct WBC control, before resetting the gait and resuming normal walking.</p>
       <figure class="detail-figure">
-        <button type="button" class="zoom" data-zoom="assets/eb20fb6569.png" aria-label="Enlarge the terrain-aware state machine diagram">
-          <img src="assets/eb20fb6569.png" alt="State machine diagram: a MuJoCo terrain oracle feeds an obstacle-aware planner switching between ascent, flat summit, descent, hurdle approach, hurdle crossing with WBC and MPC off, and walk recovery" loading="lazy" />
+        <button type="button" class="zoom" data-zoom="assets/bf3d7e1ec7.png" aria-label="Enlarge the terrain-aware state machine diagram">
+          <img src="assets/bf3d7e1ec7.png" alt="State machine diagram: a MuJoCo terrain oracle feeds an obstacle-aware planner switching between ascent, flat summit, descent, hurdle approach, hurdle crossing with WBC and MPC off, and walk recovery" loading="lazy" />
         </button>
         <figcaption>Mode switching by terrain — including hurdle crossing under direct WBC with the MPC paused. Tap to enlarge.</figcaption>
       </figure>
@@ -1040,44 +1047,44 @@ var ENTRIES = [
       <p>Next, the CoM is transferred fully over the right foot and the waist posture is adjusted to free up joint-limit margin. Once single-support balance is confirmed, the left foot is lifted over the obstacle; after it lands, the CoM is recentered between both feet and normal walking resumes.</p>
       <ol class="stage-grid" aria-label="Hurdle-crossing sequence, stage by stage">
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/1ded900d84.png" aria-label="Enlarge stage 1: approach and safe entry">
-            <img src="assets/1ded900d84.png" alt="Side view of the OpenLoong humanoid walking toward an orange hurdle in MuJoCo" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/bd01fae504.png" aria-label="Enlarge stage 1: approach and safe entry">
+            <img src="assets/bd01fae504.png" alt="Side view of the OpenLoong humanoid walking toward an orange hurdle in MuJoCo" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">1</span><span><b>Approach &amp; safe entry</b> — step length shortens smoothly on approach, settling inside the predefined safe crossing-entry range.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/81b5c23ddd.png" aria-label="Enlarge stage 2: CoM shift onto the left foot">
-            <img src="assets/81b5c23ddd.png" alt="Front view of the humanoid just before an orange hurdle, weight shifted onto its left foot" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/b0cfd91c33.png" aria-label="Enlarge stage 2: CoM shift onto the left foot">
+            <img src="assets/b0cfd91c33.png" alt="Front view of the humanoid just before an orange hurdle, weight shifted onto its left foot" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">2</span><span><b>CoM shift onto the left foot</b> — weight transfers left, unloading the right foot for the swing.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/1e10a2360f.png" aria-label="Enlarge stage 3: right foot completes the crossing">
-            <img src="assets/1e10a2360f.png" alt="Front view of the humanoid mid-crossing, right foot lifted over the orange hurdle" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/a706445d5d.png" aria-label="Enlarge stage 3: right foot completes the crossing">
+            <img src="assets/a706445d5d.png" alt="Front view of the humanoid mid-crossing, right foot lifted over the orange hurdle" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">3</span><span><b>Right foot completes the crossing</b> — the right foot clears the obstacle on its quintic x/z trajectory and touches down beyond it.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/90fca69c08.png" aria-label="Enlarge stage 4: support transfer over the right foot">
-            <img src="assets/90fca69c08.png" alt="Front view of the humanoid balancing with arms out while transferring support over the landed foot" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/192cef6410.png" aria-label="Enlarge stage 4: support transfer over the right foot">
+            <img src="assets/192cef6410.png" alt="Front view of the humanoid balancing with arms out while transferring support over the landed foot" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">4</span><span><b>Support transfer</b> — CoM moves fully over the right foot; waist adjusts for joint-limit margin.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/bf9031a5f1.png" aria-label="Enlarge stage 5: left-foot crossing">
-            <img src="assets/bf9031a5f1.png" alt="Side view of the humanoid lifting its trailing leg over the orange hurdle in single support" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/32c65c326d.png" aria-label="Enlarge stage 5: left-foot crossing">
+            <img src="assets/32c65c326d.png" alt="Side view of the humanoid lifting its trailing leg over the orange hurdle in single support" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">5</span><span><b>Left foot over</b> — once single-support balance is confirmed, the left foot clears the obstacle.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/021862480f.png" aria-label="Enlarge stage 6: recenter the CoM between both feet">
-            <img src="assets/021862480f.png" alt="Front view of the humanoid standing beyond the hurdle with both feet back on the ground" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/cf6773c4f8.png" aria-label="Enlarge stage 6: recenter the CoM between both feet">
+            <img src="assets/cf6773c4f8.png" alt="Front view of the humanoid standing beyond the hurdle with both feet back on the ground" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">6</span><span><b>Recenter</b> — CoM returns to between both feet after touchdown.</span></figcaption>
         </figure></li>
         <li><figure class="stage">
-          <button type="button" class="zoom" data-zoom="assets/4a2c65cca1.png" aria-label="Enlarge stage 7: walking recovery">
-            <img src="assets/4a2c65cca1.png" alt="Front view of the humanoid walking on past the hurdle, gait resumed" loading="lazy" />
+          <button type="button" class="zoom" data-zoom="assets/9bfc157617.png" aria-label="Enlarge stage 7: walking recovery">
+            <img src="assets/9bfc157617.png" alt="Front view of the humanoid walking on past the hurdle, gait resumed" loading="lazy" />
           </button>
           <figcaption><span class="stage-no">7</span><span><b>Walking recovery</b> — normal gait resumes, ready for the next obstacle.</span></figcaption>
         </figure></li>
@@ -1094,20 +1101,20 @@ var ENTRIES = [
         </ul>
       </div>
       <figure class="detail-figure">
-        <button type="button" class="zoom" data-zoom="assets/bdc2ca0139.png" aria-label="Enlarge the foot trajectory plot">
-          <img src="assets/bdc2ca0139.png" alt="Plot of right and left foot ankle-height trajectories over the full 10-up, summit, 10-down stair traversal, commanded reference versus measured, with swing-start and touchdown markers" loading="lazy" />
+        <button type="button" class="zoom" data-zoom="assets/74b793d327.png" aria-label="Enlarge the foot trajectory plot">
+          <img src="assets/74b793d327.png" alt="Plot of right and left foot ankle-height trajectories over the full 10-up, summit, 10-down stair traversal, commanded reference versus measured, with swing-start and touchdown markers" loading="lazy" />
         </button>
         <figcaption>Foot trajectories over the full 10-up / 10-down stair traversal (commanded vs measured). Tap to enlarge.</figcaption>
       </figure>
       <figure class="detail-figure">
-        <button type="button" class="zoom" data-zoom="assets/eb94dc4ae3.png" aria-label="Enlarge the leading-foot clearance plot">
-          <img src="assets/eb94dc4ae3.png" alt="Plot of the right leading foot clearing a 25 cm obstacle: sagittal ankle path plus x and z tracking during the active swing, commanded versus measured" loading="lazy" />
+        <button type="button" class="zoom" data-zoom="assets/6a762b0488.png" aria-label="Enlarge the leading-foot clearance plot">
+          <img src="assets/6a762b0488.png" alt="Plot of the right leading foot clearing a 25 cm obstacle: sagittal ankle path plus x and z tracking during the active swing, commanded versus measured" loading="lazy" />
         </button>
         <figcaption>Leading-foot clearance over a 25&nbsp;cm obstacle (active-swing RMSE: x 23.1&nbsp;mm, z 11.1&nbsp;mm). Tap to enlarge.</figcaption>
       </figure>
       <figure class="detail-figure">
-        <button type="button" class="zoom" data-zoom="assets/38ae4e6683.png" aria-label="Enlarge the whole-body CoM tracking plot">
-          <img src="assets/38ae4e6683.png" alt="Plot of whole-body center-of-mass x, y, and z tracking during the first obstacle crossing, commanded reference versus measured across the prepare, swing, landing, and transfer phases" loading="lazy" />
+        <button type="button" class="zoom" data-zoom="assets/6243d45a9a.png" aria-label="Enlarge the whole-body CoM tracking plot">
+          <img src="assets/6243d45a9a.png" alt="Plot of whole-body center-of-mass x, y, and z tracking during the first obstacle crossing, commanded reference versus measured across the prepare, swing, landing, and transfer phases" loading="lazy" />
         </button>
         <figcaption>Whole-body CoM tracking during the first obstacle crossing. Tap to enlarge.</figcaption>
       </figure>
@@ -1118,23 +1125,85 @@ var ENTRIES = [
     when:'Feb – May 2026 · XLab, University of Pennsylvania',
     title:'RoboRacer Competition: MPC and PPO-Based Overtaking Policy',
     org:'XLab, University of Pennsylvania · F1TENTH autonomous racing',
-    img:{src:'assets/d4a993779d.jpg', alt:'A small autonomous race car on an indoor track lined with yellow tube barriers', pos:'50% 72%'},
-    desc:'A ROS 2 F1TENTH autonomous-driving system — Pure Pursuit + MPC trajectory tracking and LiDAR-based RRT* local planning for real-time obstacle avoidance — plus an end-to-end PPO overtaking policy, deployed from simulation onto the real car.',
-    tags:['ROS 2','MPC','PPO','RRT*','Sim-to-Real'],
-    bg:'RoboRacer (F1TENTH) racing demands path tracking, real-time avoidance, and overtaking opponents at speed. This project combines classical control with reinforcement learning: MPC for stable trajectory tracking, PPO for end-to-end overtaking decisions.',
-    points:[
-      '<strong>Autonomous-driving stack:</strong> built an F1TENTH system on ROS 2 combining Pure Pursuit and MPC for trajectory tracking, with LiDAR-based RRT* local planning for real-time obstacle avoidance.',
-      '<strong>End-to-end PPO overtaking:</strong> trained a PPO policy that maps vehicle observations directly to speed and steering commands, handling avoidance, line choice, and overtaking around opponent cars.',
-      '<strong>Simulation to real car:</strong> deployed and validated the policy from simulation training onto the physical race car.'
+    img:{src:'assets/c634b84d47.jpg', alt:'A small autonomous race car on an indoor track lined with yellow tube barriers', pos:'50% 72%'},
+    desc:'A hybrid racing strategy: SLAM-map the empty track, optimize a minimum-curvature racing line with QP, and track it with MPC — then hand control to an end-to-end PPO policy the moment an obstacle or opponent car blocks the line. Real-car and simulation videos inside.',
+    tags:['ROS 2','SLAM','MPC','PPO','Sim-to-Real'],
+    bg:'RoboRacer (F1TENTH) racing is really two problems wearing one helmet. On a clear track, the fastest lap comes from a good racing line tracked precisely — a job classical control does beautifully. But the moment an opponent car is sitting on that line, the car has to improvise an overtake at speed, which is where a learned policy earns its keep. Our strategy splits the race exactly along that line: MPC drives the ideal lap, and an end-to-end PPO policy takes over only when the ideal lap is blocked.',
+    toc:[
+      {id:'__top', label:'Overview'},
+      {id:'rr-strategy', label:'Race strategy'},
+      {id:'rr-ppo', label:'PPO overtaking policy', short:'PPO policy'},
+      {id:'rr-results', label:'Results'}
     ],
-    result:'Overtaking success of <b>85%+</b> in simulation and <b>60%</b> in the real world — a complete sim-to-real loop.'
+    detailHTML: `
+      <div class="video-pair">
+        <figure class="detail-video tall">
+          <video controls playsinline preload="metadata" poster="assets/67fe8dabd2.jpg" src="assets/aa8e53d85d.mp4" aria-label="Real-car demo video: two RoboRacer cars driving down a hallway test course, one overtaking the other"></video>
+          <figcaption><b>On the real car</b> — overtaking test run on our hallway course.</figcaption>
+        </figure>
+        <figure class="detail-video near-square">
+          <video controls playsinline preload="metadata" poster="assets/10e725acde.jpg" src="assets/f6053e5830.mp4" aria-label="Simulation video: PPO overtaking policy evaluation in F1TENTH Gym, top-down view of the ego car passing an opponent"></video>
+          <figcaption><b>In simulation</b> — PPO overtaking evaluation in F1TENTH Gym (2&times; speed excerpt).</figcaption>
+        </figure>
+      </div>
+      <h3 id="rr-strategy" tabindex="-1">Race strategy</h3>
+      <p>The strategy is prepared before the race and executed by a simple, fast decision during it. <strong>Before the race</strong>, we drive the empty track once with SLAM to build a map of it. On that map, a QP optimization computes the <strong>minimum-curvature racing line</strong> — the theoretically fastest line through the corners — and we save it as a waypoint file. That file is the plan for the whole race: if nothing gets in the way, the car simply drives it.</p>
+      <p><strong>During the race</strong>, the car localizes itself precisely with a <strong>particle filter fused with odometry</strong>, so it always knows where it sits relative to the planned line. At the same time, the live LiDAR scan is processed into an <strong>occupancy grid</strong>, which we compare against the optimal line ahead of the car in real time. That comparison is the switch:</p>
+      <ul class="points">
+        <li><strong>Line is clear</strong> — an MPC controller tracks the minimum-curvature waypoint line, squeezing out the fast, stable lap the QP promised;</li>
+        <li><strong>Line is blocked</strong> — an obstacle or an opponent car is sitting on the racing line ahead, so control hands over to the <strong>PPO end-to-end policy</strong>, which steers and sets speed directly from its observations to complete the overtake.</li>
+      </ul>
+      <p>Because the occupancy-grid check runs continuously, the handover works both ways: once the line ahead is free again, MPC resumes tracking the optimal line. Classical control handles the part of racing that is an optimization problem; reinforcement learning handles the part that is a negotiation with another car.</p>
+      <ul class="arch-specs" aria-label="Race strategy pipeline">
+        <li>SLAM track map</li>
+        <li>QP minimum-curvature line</li>
+        <li>Particle filter + odometry</li>
+        <li>LiDAR occupancy grid</li>
+        <li>MPC &#8646; PPO switching</li>
+      </ul>
+      <h3 id="rr-ppo" tabindex="-1">PPO overtaking policy</h3>
+      <p>The overtaking policy is a single PPO network that maps observations straight to driving commands — no planner in between. Its observation is <strong>112-dimensional</strong>: <strong>108 preprocessed LiDAR readings</strong> describing the space around the car, the <strong>normalized speed</strong>, the <strong>normalized yaw angle</strong>, and the <strong>two previous actions</strong>, which give the policy a sense of its own recent commands so it can keep them smooth. The output is exactly what the car needs: a <strong>speed command and a steering angle</strong>.</p>
+      <p>Actor and critic share one network trunk of <strong>128&ndash;128&ndash;64&ndash;64</strong> units. On top of it sit two heads: the <strong>actor head outputs 2 values</strong> (speed and steering), and the <strong>value head outputs 1</strong> (the estimated return). Sharing the trunk means the features learned for judging a situation are the same ones used to act in it.</p>
+      <h4>Training setup</h4>
+      <ul class="arch-specs" aria-label="PPO training hyperparameters">
+        <li>2,000,000 timesteps</li>
+        <li>Rollout 2048</li>
+        <li>Minibatch 64</li>
+        <li>Update epochs 10</li>
+        <li>&gamma; = 0.95</li>
+        <li>Clip range 0.2</li>
+        <li>Entropy coef. 0.01</li>
+        <li>Value-loss coef. 0.6</li>
+        <li>Max grad norm 0.6</li>
+        <li>Seed 42</li>
+      </ul>
+      <h4>Reward design</h4>
+      <p>The reward is where &ldquo;race well&rdquo; gets defined, so it balances going fast, getting past, and staying in one piece:</p>
+      <ul class="points">
+        <li><strong>Progress reward</strong> — for advancing along the track;</li>
+        <li><strong>Relative progress reward</strong> — for gaining on the opponent car specifically, so passing matters more than just driving;</li>
+        <li><strong>High-speed reward</strong> — encouraging the car to carry speed rather than crawl safely;</li>
+        <li><strong>Cross-track and heading penalty</strong> — keeping the car oriented with the track instead of drifting sideways;</li>
+        <li><strong>Collision terminal cost</strong> — a heavy penalty that ends the episode, making contact the one unforgivable outcome;</li>
+        <li><strong>Overtake success reward</strong> — a bonus the moment the pass is completed;</li>
+        <li><strong>Survival reward</strong> — a small fixed reward per step, for staying alive and in the race;</li>
+        <li><strong>Smoothness terms</strong> — penalizing abrupt changes in steering angle and speed, so the learned driving is executable on the real car, not just in simulation.</li>
+      </ul>
+      <h3 id="rr-results" tabindex="-1">Where it landed</h3>
+      <div class="result-box">
+        <ul>
+          <li><b>Over 85% overtaking success in simulation</b> — the evaluation run in the clip above finished at 34 of 40 episodes (85.0%).</li>
+          <li><b>60% overtaking success in real-car testing</b>, with the same policy deployed from simulation onto the physical car.</li>
+        </ul>
+      </div>
+      <p>The gap between those two numbers is the honest part of sim-to-real: the strategy — MPC on the optimal line, PPO for the pass — transferred as designed, and closing the remaining gap is a matter of narrowing what the simulator leaves out.</p>`
   },
   {
     id:'crazyflie', kind:'project', section:'projects',
     when:'Feb – Apr 2026 · University of Pennsylvania',
     title:'Crazyflie Quadrotor Motion Planning and Trajectory Tracking Control',
     org:'Crazyflie 2.0 · Penn Engineering',
-    img:{src:'assets/50be33c2ed.jpg', alt:'Close-up of a Crazyflie nano quadrotor with four propellers', pos:'50% 50%'},
+    img:{src:'assets/b37193f36a.jpg', alt:'Close-up of a Crazyflie nano quadrotor with four propellers', pos:'50% 50%'},
     desc:'A nonlinear SE(3) geometric controller for the Crazyflie 2.0 tracking desired pose trajectories; Dijkstra/A* search on 3D occupancy grids with polynomial interpolation and QP trajectory smoothing for collision-free flight in confined spaces.',
     tags:['SE(3) control','A*','QP optimization','Trajectory planning'],
     bg:'Flying a small quadrotor through tight, cluttered spaces couples planning and control tightly: trajectories must be collision-free and dynamically trackable. This project connects the full chain — planning, smoothing, tracking — on the Crazyflie 2.0.',
@@ -1150,7 +1219,7 @@ var ENTRIES = [
     when:'Nov – Dec 2025 · University of Pennsylvania',
     title:'Vision-Based Grasping and Stacking with 7-DoF Franka Robotic Arm',
     org:'Franka arm · Penn Engineering',
-    img:{src:'assets/95eceda1a4.jpg', alt:'Simulation of a Franka robotic arm beside a rotating platform with yellow blocks', pos:'50% 50%'},
+    img:{src:'assets/9f319093e2.jpg', alt:'Simulation of a Franka robotic arm beside a rotating platform with yellow blocks', pos:'50% 50%'},
     desc:'OpenCV pose estimation with numerical IK and a secondary joint-centering task, grasping and stacking blocks on stationary and rotating platforms; APF + RRT motion planning for reliable obstacle avoidance.',
     tags:['OpenCV','Numerical IK','RRT','APF','Gazebo'],
     bg:'Vision-based grasping with a redundant arm means solving inverse kinematics while minding joint configuration and collisions — and a rotating platform adds timing and pose-estimation pressure. This project built the full perception-to-planning grasping and stacking system on a 7-DOF Franka.',
@@ -1166,7 +1235,7 @@ var ENTRIES = [
     when:'Apr – Nov 2024 · Institute for Machine Tools and Industrial Management, TUM',
     title:'Physics-Informed Neural Networks for Temperature Field Prediction in PBF-LB/M',
     org:'Institute for Machine Tools and Industrial Management, Technical University of Munich',
-    img:{src:'assets/9bed52128b.png', alt:'Diagram of a physics-informed neural network: fully-connected layers, automatic differentiation, and PDE, initial-condition, boundary-condition and data loss terms', contain:true},
+    img:{src:'assets/7b8fa6db74.png', alt:'Diagram of a physics-informed neural network: fully-connected layers, automatic differentiation, and PDE, initial-condition, boundary-condition and data loss terms', contain:true},
     desc:'A PyTorch physics-informed neural network predicting temperature evolution in 2D irregular geometries for laser powder-bed fusion (PBF-LB/M) — 98% accuracy in the melt-pool region and 85% at the boundary; VAE integration improved boundary accuracy by 2–5%, and transfer learning cut prediction time to 10% of full retraining.',
     tags:['PINN','VAE','PyTorch','Transfer learning'],
     bg:'In metal 3D printing, the temperature field decides part quality — but numerical simulation is expensive and geometries keep changing. This research embeds the heat equation into learning with a physics-informed neural network, for fast temperature prediction on irregular domains.',
@@ -1182,7 +1251,7 @@ var ENTRIES = [
     when:'Aug – Nov 2024 · Institute for Machine Tools and Industrial Management, TUM',
     title:'Control and Autonomous Navigation of an Omnidirectional Mobile Robot',
     org:'Institute for Machine Tools and Industrial Management, Technical University of Munich · ESP32-S3',
-    img:{src:'assets/604cf77220.jpg', alt:'CAD render of a transparent four-wheel mecanum omnidirectional robot', pos:'50% 50%'},
+    img:{src:'assets/3af287517d.jpg', alt:'CAD render of a transparent four-wheel mecanum omnidirectional robot', pos:'50% 50%'},
     desc:'A self-built ESP32-S3 four-wheel mecanum robot: independent closed-loop wheel-speed control with encoder feedback, PID and feedforward PWM; Vive Lighthouse + multi-ToF pose estimation, waypoint planning, autonomous obstacle avoidance and closed-loop path tracking.',
     tags:['ESP32-S3','PID','Sensor fusion','Autonomous navigation'],
     bg:'A complete mobile-robot project, from hardware to autonomy: an omnidirectional base can strafe and spin in place, but that agility demands precise wheel-speed control and localization.',
@@ -1361,8 +1430,8 @@ function openDetail(id, push){
   document.getElementById('detail-back').focus({preventScroll:true});
 }
 function closeDetail(){
-  var video = detail.querySelector('video');
-  if(video) video.pause();
+  var videos = detail.querySelectorAll('video');
+  for(var i=0;i<videos.length;i++) videos[i].pause();
   closeLightbox();
   detail.classList.remove('open');
   detail.hidden = true;
