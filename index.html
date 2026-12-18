@@ -1204,15 +1204,66 @@ var ENTRIES = [
     title:'Crazyflie Quadrotor Motion Planning and Trajectory Tracking Control',
     org:'Crazyflie 2.0 · Penn Engineering',
     img:{src:'assets/b37193f36a.jpg', alt:'Close-up of a Crazyflie nano quadrotor with four propellers', pos:'50% 50%'},
-    desc:'A nonlinear SE(3) geometric controller for the Crazyflie 2.0 tracking desired pose trajectories; Dijkstra/A* search on 3D occupancy grids with polynomial interpolation and QP trajectory smoothing for collision-free flight in confined spaces.',
+    desc:'A nonlinear SE(3) geometric controller for the Crazyflie 2.0 — outer-loop position control feeding inner-loop attitude control — paired with A* search on a 3D occupancy grid, waypoint pruning, and QP trajectory smoothing for collision-free flight through an obstacle maze. Flight video and diagrams inside.',
     tags:['SE(3) control','A*','QP optimization','Trajectory planning'],
-    bg:'Flying a small quadrotor through tight, cluttered spaces couples planning and control tightly: trajectories must be collision-free and dynamically trackable. This project connects the full chain — planning, smoothing, tracking — on the Crazyflie 2.0.',
-    points:[
-      '<strong>SE(3) geometric control:</strong> designed and implemented an SE(3) nonlinear geometric controller for the Crazyflie 2.0, stably tracking desired position and attitude trajectories.',
-      '<strong>3D path planning:</strong> Dijkstra/A* search over a 3D occupancy-grid map to generate collision-free paths.',
-      '<strong>Trajectory smoothing:</strong> polynomial interpolation with QP-based smoothing to produce trajectories the quadrotor can actually fly.'
+    bg:'Flying a small quadrotor through tight, cluttered spaces couples planning and control tightly: the trajectory has to be collision-free, and it has to be one the quadrotor can actually track. This project connects the full chain on the Crazyflie 2.0 — a nonlinear SE(3) geometric controller that flies the trajectory, and a planning pipeline (A* search, waypoint pruning, QP smoothing) that produces a smooth, flyable path through an obstacle maze for it to follow.',
+    toc:[
+      {id:'__top', label:'Overview'},
+      {id:'cf-controller', label:'Geometric controller'},
+      {id:'cf-planning', label:'Path planning & trajectory optimization', short:'Path planning'},
+      {id:'cf-results', label:'Results'}
     ],
-    result:'Planning, trajectory tracking, and closed-loop control integrated end to end — planned trajectories execute stably in <b>tight, cluttered real environments</b>.'
+    detailHTML: `
+      <figure class="detail-video wide">
+        <video controls playsinline preload="metadata" poster="assets/048f636633.jpg" src="assets/b4f7eb2e51.mp4" aria-label="Flight video: the Crazyflie quadrotor flying through the obstacle maze in the lab, following its planned trajectory between the obstacle walls"></video>
+        <figcaption><b>Real flight</b> — the Crazyflie threading through the lab obstacle maze on its planned trajectory.</figcaption>
+      </figure>
+      <h3 id="cf-controller" tabindex="-1">Geometric controller</h3>
+      <p>The geometric controller for the quadrotor is divided into two layers: an <strong>outer-loop position controller</strong> and an <strong>inner-loop attitude controller</strong>. The split mirrors how a quadrotor actually moves — it can only push along its own body axis, so going somewhere first means tilting the right way, and the two loops divide that job between them.</p>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/6f1a126176.jpg" aria-label="Enlarge the nested control structure diagram">
+          <img src="assets/6f1a126176.jpg" alt="Nested control structure diagram: the reference trajectory feeds a position controller, which outputs the collective thrust u1 and a desired attitude to an attitude controller, which outputs the control moment u2 to the quadrotor; position, velocity, attitude, and angular velocity feed back to the two controllers" loading="lazy" />
+        </button>
+        <figcaption>The nested control structure — the position controller commands thrust and desired attitude; the attitude controller turns that into a control moment. Tap to enlarge.</figcaption>
+      </figure>
+      <h4>Outer loop — position control</h4>
+      <p>The outer-loop controller calculates the desired acceleration from the reference trajectory, using <strong>position and velocity feedback together with feedforward acceleration</strong>. Accounting for gravity and the mass of the quadrotor gives the <strong>desired total force</strong>. Projecting this force onto the current body z-axis yields the <strong>collective thrust command <em>u</em><sub>1</sub></strong> — the part of the desired force the rotors can actually deliver right now. The direction of the desired force, together with the desired yaw angle, is then used to construct the <strong>desired rotation matrix <em>R</em><sub>d</sub></strong>: the attitude the quadrotor should adopt so its thrust points where the trajectory needs it.</p>
+      <h4>Inner loop — attitude control</h4>
+      <p>The inner-loop controller regulates the quadrotor&rsquo;s attitude to achieve that desired force direction. The attitude error is calculated by comparing the current rotation matrix <em>R</em> with the desired rotation matrix <em>R</em><sub>d</sub>. This error is represented as a <strong>skew-symmetric matrix</strong>, which the <strong>vee operator</strong> converts into a three-dimensional attitude error vector. Together with the angular velocity error, it produces the <strong>control moment <em>u</em><sub>2</sub></strong>, which drives the quadrotor toward the desired attitude — closing the loop so the thrust vector swings onto the direction the outer loop asked for.</p>
+      <ul class="arch-specs" aria-label="Geometric controller structure">
+        <li>Nonlinear SE(3) geometric control</li>
+        <li>Outer loop &rarr; <em>u</em><sub>1</sub> + <em>R</em><sub>d</sub></li>
+        <li>Inner loop &rarr; <em>u</em><sub>2</sub></li>
+      </ul>
+      <h3 id="cf-planning" tabindex="-1">Path planning &amp; trajectory optimization</h3>
+      <p>The controller is only as good as the trajectory it is handed, so the planning side is built in three stages. First, <strong>A* search over the 3D occupancy grid</strong> finds a collision-free path through the global space, from start to goal around every obstacle. That raw path is dense and jagged — it hugs the grid — so the second stage <strong>locally reconnects the A* path to prune redundant detours</strong>, keeping only the sparse waypoints that actually matter for getting around the obstacles.</p>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/c51b16021b.png" aria-label="Enlarge the top-down A-star planning plot">
+          <img src="assets/c51b16021b.png" alt="Top-down planning plot: the dense red A-star path threading between obstacle blocks, purple sparse waypoints kept after pruning, and the smooth black optimized trajectory passing through them" loading="lazy" />
+        </button>
+        <figcaption>Top-down view of the planning stages — dense A* path (red), sparse waypoints after pruning (purple), and the final smooth trajectory (black). Tap to enlarge.</figcaption>
+      </figure>
+      <p>The final stage turns those waypoints into a trajectory the quadrotor can fly. Each segment is <strong>allocated a duration based on its length and the turning angle</strong> at the waypoint — longer legs and sharper turns get more time. Then, subject to the <strong>start and goal conditions</strong> and <strong>continuity constraints at every connection point</strong>, a <strong>QP optimization</strong> produces a smooth, minimum-turning trajectory through the waypoints. That trajectory — position, velocity, and acceleration references included — is what gets handed to the geometric controller to execute.</p>
+      <ul class="arch-specs" aria-label="Planning pipeline">
+        <li>A* on 3D occupancy grid</li>
+        <li>Local reconnection &amp; pruning</li>
+        <li>Time allocation by length + turning angle</li>
+        <li>QP minimum-turning smoothing</li>
+      </ul>
+      <h3 id="cf-results" tabindex="-1">Where it landed</h3>
+      <div class="result-box">
+        <ul>
+          <li><b>Planning, smoothing, and control integrated end to end</b> — from A* search on the occupancy grid to a QP-smoothed trajectory flown by the SE(3) geometric controller on the real Crazyflie 2.0.</li>
+          <li><b>The flown path tracks the planned trajectory closely</b> through the obstacle maze, as the logged flight below shows.</li>
+        </ul>
+      </div>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/b4a916ce3a.png" aria-label="Enlarge the 3D maze plot of planned trajectory versus actual flight path">
+          <img src="assets/b4a916ce3a.png" alt="3D maze plot: translucent blue obstacle walls, the dashed blue planned trajectory threading between them, and the solid orange actual flight path closely following it from start to goal" loading="lazy" />
+        </button>
+        <figcaption>Obstacles, planned trajectory (dashed), and actual flight path (orange) — the real flight stays right on the planned line through the maze. Tap to enlarge.</figcaption>
+      </figure>
+      <p>The plot is the whole project in one picture: the planner threads a smooth line between the obstacle walls, and the geometric controller keeps the real quadrotor on that line from takeoff to goal.</p>`
   },
   {
     id:'franka', kind:'project', section:'projects',
