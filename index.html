@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Zhixin Yin (Lukas) — Robot Motion Control &amp; Planning</title>
+<meta name="description" content="Hi, I'm Zhixin Yin — most people call me Lukas. From Chengdu to Munich to Philadelphia, I work on robot motion control and planning, taking robots from simulation into the real world." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf1e1;
+    --bg-soft:#f5e7d2;
+    --surface:#fffaf1;
+    --surface2:#f7ead6;
+    --ink:#33302b;
+    --heading:#26324a;
+    --muted:#6d6257;
+    --faint:#97897a;
+    --line:#e9d8bf;
+    --accent:#bc5633;
+    --accent-ink:#9c4526;
+    --accent-soft:#f6e0d2;
+    --sage:#66754f;
+    --sage-soft:#e8ecd9;
+    --plum:#7a4a5e;
+    --nav-bg:rgba(250,241,225,.9);
+    --shadow:0 14px 34px rgba(122,84,50,.13);
+    --shadow-sm:0 6px 18px rgba(122,84,50,.10);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Public Sans",-apple-system,"Segoe UI",system-ui,sans-serif;
+    --hand:"Caveat","Segoe Print",cursive;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#221b16;
+      --bg-soft:#2a211a;
+      --surface:#2e251e;
+      --surface2:#382d24;
+      --ink:#f0e6d8;
+      --heading:#f6ecdd;
+      --muted:#c4b3a0;
+      --faint:#9d8b78;
+      --line:#4a3a2c;
+      --accent:#e08a5f;
+      --accent-ink:#eda87e;
+      --accent-soft:#453024;
+      --sage:#a9bc8a;
+      --sage-soft:#333b28;
+      --plum:#d2a0b4;
+      --nav-bg:rgba(34,27,22,.9);
+      --shadow:0 14px 34px rgba(0,0,0,.4);
+      --shadow-sm:0 6px 18px rgba(0,0,0,.32);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    line-height:1.75;font-size:16px;overflow-x:clip;
+    background:
+      radial-gradient(1100px 520px at 85% -120px, rgba(240,168,128,.35), rgba(240,168,128,0) 65%),
+      radial-gradient(900px 500px at -180px 320px, rgba(214,164,175,.28), rgba(214,164,175,0) 65%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--accent-ink)}
+  /* body copy: justified for a squared, flush-left/right text block */
+  .hero-intro,.sec-lead,.edu .degree,.edu p,.skill p,.timeline p,
+  .card .desc,.detail-in p,.detail-in ul.points li,
+  .result-box p,.result-box li{
+    text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+  }
+  /* short lines keep their original alignment */
+  .hero-hello,.edu .gpa,.detail-in .org,.detail-in .detail-company{text-align:left;hyphens:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  img{max-width:100%}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:40;background:var(--nav-bg);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.12rem;color:var(--heading);text-decoration:none;padding:6px 2px}
+  .brand span{color:var(--accent);font-family:var(--hand);font-size:1.25rem;margin-left:2px}
+  .nav-links{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:500;
+    padding:8px 11px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--accent-ink);background:var(--accent-soft)}
+
+  /* ---------- hero ---------- */
+  header.hero{overflow:hidden}
+  .hero-in{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;
+    padding-top:52px;padding-bottom:44px;
+  }
+  .hero-hello{font-family:var(--hand);font-size:1.55rem;color:var(--accent-ink);margin:0 0 2px;transform:rotate(-1.5deg);transform-origin:left center}
+  h1{
+    font-family:var(--serif);font-weight:700;color:var(--heading);
+    font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.18;margin:0 0 18px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--accent-ink)}
+  .hero-intro{color:var(--ink);margin:0 0 14px;font-size:1.02rem;max-width:36rem}
+  .hero-intro .soft{color:var(--muted)}
+  .hero-route{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 24px;
+    font-family:var(--serif);font-size:1.05rem;color:var(--heading);
+  }
+  .hero-route .stop{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 14px;box-shadow:var(--shadow-sm)}
+  .hero-route .arrow{color:var(--accent);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;min-height:46px;padding:10px 24px;border-radius:999px;
+    font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--accent);
+    transition:background .15s,color .15s,transform .15s;
+  }
+  .btn-solid{background:var(--accent);color:#fff8ef}
+  .btn-solid:hover{background:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{color:var(--accent-ink);background:var(--surface)}
+  .btn-ghost:hover{background:var(--accent-soft);transform:translateY(-1px)}
+
+  /* crayon flags — Chengdu, Munich, Philadelphia */
+  .flags{grid-column:1/-1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,4vw,34px);padding:2px 6px 0}
+  .flag{margin:0;text-align:center}
+  .flag svg{display:block;width:clamp(74px,17vw,104px);height:auto;filter:drop-shadow(0 5px 8px rgba(122,84,50,.28))}
+  .flag figcaption{font-family:var(--hand);font-size:1.22rem;line-height:1.15;color:var(--accent-ink);margin-top:1px}
+  .flag-cn{transform:rotate(-4deg)}
+  .flag-de{transform:rotate(2.5deg) translateY(-5px)}
+  .flag-us{transform:rotate(-2deg)}
+
+  /* photo collage — travel album */
+  .collage{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px}
+  figure.polaroid{
+    margin:0;background:#fffdf8;padding:8px 8px 4px;border-radius:10px;
+    box-shadow:var(--shadow);border:1px solid rgba(190,160,120,.35);
+  }
+  @media (prefers-color-scheme: dark){ figure.polaroid{background:#f7efe2} }
+  figure.polaroid img{display:block;width:100%;height:auto;object-fit:cover;border-radius:6px}
+  figure.polaroid figcaption{
+    font-family:var(--hand);font-size:1.18rem;line-height:1.25;color:#7a5c44;
+    text-align:center;padding:5px 2px 4px;
+  }
+  .ph-main{grid-column:1/-1;transform:rotate(-.8deg)}
+  .ph-main img{aspect-ratio:16/10.4;object-position:center 62%}
+  .ph-ny{transform:rotate(-1.6deg)}
+  .ph-london{transform:rotate(1.2deg)}
+  .ph-paris{transform:rotate(-1deg)}
+  .ph-ny img,.ph-london img,.ph-paris img{aspect-ratio:3/3.7}
+  .ph-ny img{object-position:center 30%}
+  .ph-london img{object-position:center 38%}
+  .ph-paris img{object-position:center 42%}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 6px;scroll-margin-top:72px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:clamp(1.65rem,4vw,2.15rem);margin:0;line-height:1.25}
+  .sec-head .sec-note{font-family:var(--hand);font-size:1.35rem;color:var(--accent-ink);transform:rotate(-1.2deg)}
+  .sec-lead{color:var(--muted);max-width:46rem;margin:0 0 26px}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .edu{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px 28px 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  }
+  .edu::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--accent),#e0a37e)}
+  .edu.sage::before{background:linear-gradient(90deg,var(--sage),#a9bc8a)}
+  .edu .when{font-family:var(--mono);font-size:.84rem;color:var(--accent-ink);font-weight:700}
+  .edu.sage .when{color:var(--sage)}
+  .edu h3{font-family:var(--serif);color:var(--heading);font-size:1.42rem;font-weight:700;margin:6px 0 2px;line-height:1.3}
+  .edu .degree{color:var(--muted);margin:0 0 10px}
+  .edu p{margin:0 0 6px;color:var(--muted)}
+  .edu .gpa{font-family:var(--serif);color:var(--ink);font-size:1.02rem}
+  .edu .gpa b{color:var(--accent-ink);font-size:1.32rem}
+  .edu.sage .gpa b{color:var(--sage)}
+
+  .edu .coursework{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .edu .coursework h4{margin:0 0 9px;font-family:var(--hand);font-weight:600;font-size:1.28rem;color:var(--accent-ink)}
+  .edu.sage .coursework h4{color:var(--sage)}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .skill h3{margin:0 0 4px;font-family:var(--serif);color:var(--heading);font-size:1.18rem;font-weight:700}
+  .skill p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0;list-style:none}
+  .tags li{
+    font-family:var(--mono);font-size:.79rem;color:var(--ink);
+    background:var(--surface2);border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;line-height:1.6;
+  }
+  .tags li.lang{font-family:var(--sans);font-weight:500}
+
+  /* timeline */
+  .timeline{position:relative;margin:6px 0 10px;padding:0;list-style:none}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:12px;bottom:12px;width:0;
+    border-left:2px dashed var(--accent);opacity:.45;
+  }
+  .timeline li{position:relative;padding:0 0 28px 42px}
+  .timeline li:last-child{padding-bottom:6px}
+  .timeline .dot{
+    position:absolute;left:1px;top:6px;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);border:3.5px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);
+  }
+  .timeline li.sage .dot{background:var(--sage)}
+  .timeline .when{font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--accent-ink)}
+  .timeline li.sage .when{color:var(--sage)}
+  .timeline h3{margin:2px 0 2px;font-family:var(--serif);color:var(--heading);font-size:1.22rem;font-weight:700;line-height:1.4}
+  .timeline p{margin:0;color:var(--muted);max-width:44rem}
+  .timeline .place{font-family:var(--hand);font-size:1.22rem;color:var(--accent-ink)}
+
+  /* cards */
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    display:flex;flex-direction:column;text-align:left;width:100%;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    cursor:pointer;padding:24px 26px 20px;font:inherit;color:inherit;
+    box-shadow:var(--shadow-sm);transition:transform .16s,box-shadow .16s,border-color .16s;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-3px) rotate(-.25deg);border-color:var(--accent);box-shadow:var(--shadow);outline:none}
+  .card:focus-visible{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+  .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .card .pill{
+    font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-soft);
+    padding:3px 11px;border-radius:999px;
+  }
+  .card .pill.sage{color:var(--sage);background:var(--sage-soft)}
+  .card .when{font-family:var(--mono);font-size:.8rem;color:var(--faint)}
+  .card .org,.card .desc{display:block}
+  .card h3{margin:0;font-family:var(--serif);color:var(--heading);font-size:1.32rem;font-weight:700;line-height:1.35}
+  .card .org{color:var(--faint);font-size:.9rem;margin:3px 0 0}
+  .card .desc{color:var(--muted);margin:8px 0 14px;font-size:.96rem}
+  .card .tags{margin-top:auto}
+  .card .more{
+    margin-top:16px;font-weight:700;font-size:.93rem;color:var(--accent-ink);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .card .more svg{transition:transform .15s}
+  .card:hover .more svg{transform:translateX(3px)}
+  .company-link{
+    display:inline-flex;align-items:center;gap:12px;align-self:flex-start;
+    margin:2px 0 14px;padding:8px 14px 8px 10px;border-radius:14px;max-width:100%;flex-wrap:wrap;
+    background:#fffdf8;border:1px solid var(--line);text-decoration:none;
+    box-shadow:var(--shadow-sm);
+  }
+  .company-link:hover,.company-link:focus-visible{border-color:var(--accent)}
+  .company-link img{display:block;height:26px;width:auto;max-width:150px;object-fit:contain}
+  .company-link span{font-size:.86rem;font-weight:700;color:var(--accent-ink)}
+  .detail-company{margin:0 0 6px}
+
+  .card.featured{
+    grid-column:1/-1;
+    background:linear-gradient(135deg,var(--accent-soft),var(--surface) 62%);
+  }
+  .card.featured h3{font-size:clamp(1.4rem,3vw,1.7rem)}
+  .card.featured .desc{max-width:52rem;font-size:1rem}
+
+  /* education logo + flag */
+  .edu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .edu-logo{
+    display:inline-flex;align-items:center;background:#fffdf8;border:1px solid var(--line);
+    border-radius:14px;padding:10px 16px;box-shadow:var(--shadow-sm);min-height:64px;
+  }
+  .edu-logo img{display:block;width:auto;object-fit:contain}
+  .edu-logo .logo-penn{height:42px}
+  .edu-logo .logo-tum{height:34px}
+  .edu-flag{margin:0;text-align:center;flex:none}
+  .edu-flag svg{display:block;width:66px;height:auto;filter:drop-shadow(0 4px 6px rgba(122,84,50,.28))}
+  .edu-flag figcaption{font-family:var(--hand);font-size:1.08rem;line-height:1.15;color:var(--accent-ink)}
+  .edu-flag.flag-us{transform:rotate(-2.5deg)}
+  .edu-flag.flag-de{transform:rotate(2.5deg)}
+  .edu.sage .edu-flag figcaption{color:var(--sage)}
+
+  /* full-width rows: one project / internship per row */
+  .row-list{display:flex;flex-direction:column;gap:22px}
+  .card.row{
+    display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);
+    padding:0;overflow:hidden;
+  }
+  .card.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+  .card.row.flip .card-media{order:2}
+  .card.row.no-media{grid-template-columns:minmax(0,1fr)}
+  .card.row:hover,.card.row:focus-visible{transform:translateY(-3px)}
+  .card-media{position:relative;margin:0;min-height:280px;background:var(--surface2)}
+  .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .card-media.contain{background:#fff}
+  .card-media.contain img{object-fit:contain;padding:14px}
+  .card-body{display:flex;flex-direction:column;min-width:0;padding:26px 30px 22px}
+  .card.row h3{font-size:clamp(1.3rem,2.6vw,1.55rem)}
+
+  /* detail photo */
+  .detail-photo{margin:22px 0 6px}
+  .detail-photo img{
+    display:block;width:100%;aspect-ratio:16/10;object-fit:cover;
+    border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .detail-photo.contain img{aspect-ratio:auto;object-fit:contain;background:#fff;padding:10px}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-card{
+    display:flex;align-items:center;gap:16px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:20px 24px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;
+    transition:transform .16s,box-shadow .16s,border-color .16s;
+  }
+  .contact-card:hover,.contact-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow);outline:none}
+  .contact-card:focus-visible{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+  .contact-icon{
+    flex:none;width:48px;height:48px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent-soft);color:var(--accent-ink);
+  }
+  .contact-card.sage .contact-icon{background:var(--sage-soft);color:var(--sage)}
+  .contact-text{min-width:0}
+  .contact-label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .contact-value{display:block;font-family:var(--serif);font-weight:700;font-size:1.13rem;line-height:1.4;color:var(--heading);overflow-wrap:anywhere}
+  .contact-card .ext{margin-left:auto;flex:none;color:var(--faint)}
+  @media (max-width:760px){
+    .contact-grid{grid-template-columns:1fr}
+    .contact-card{padding:18px 20px}
+  }
+
+  footer{margin-top:72px;border-top:1px solid var(--line);padding:36px 0 calc(42px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer .f-name{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:1.25rem;margin:0 0 4px}
+  footer p{margin:0;color:var(--muted);font-size:.94rem}
+  footer .f-route{font-family:var(--hand);font-size:1.35rem;color:var(--accent-ink);margin-top:10px}
+
+  /* ---------- detail overlay ---------- */
+  .detail{
+    position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;display:none;
+    background:
+      radial-gradient(900px 420px at 90% -100px, rgba(240,168,128,.32), rgba(240,168,128,0) 65%),
+      var(--bg);
+  }
+  .detail.open{display:block}
+  .detail-bar{
+    position:sticky;top:0;background:var(--nav-bg);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2;
+  }
+  .detail-bar-in{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;
+    border:1px solid var(--line);border-radius:999px;background:var(--surface);
+    color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;
+  }
+  .back-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .detail-kind{font-family:var(--hand);font-size:1.3rem;color:var(--accent-ink)}
+  .detail-in{max-width:820px;margin:0 auto;padding:40px 22px calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .detail-in .when{font-family:var(--mono);font-weight:700;color:var(--accent-ink);font-size:.9rem}
+  .detail-in h2{font-family:var(--serif);color:var(--heading);font-weight:700;font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.25;margin:8px 0 6px}
+  .detail-in .org{color:var(--muted);margin:0 0 18px}
+  .detail-in h3{font-family:var(--serif);color:var(--heading);font-weight:700;font-size:1.3rem;margin:34px 0 10px}
+  .detail-in p{color:var(--muted);margin:0 0 12px}
+  .detail-in ul.points{margin:0;padding:0;list-style:none}
+  .detail-in ul.points li{position:relative;padding:0 0 13px 28px;color:var(--muted)}
+  .detail-in ul.points li::before{
+    content:"";position:absolute;left:3px;top:.55em;width:9px;height:9px;border-radius:50%;
+    background:var(--accent);opacity:.75;
+  }
+  .detail-in ul.points li strong{color:var(--ink)}
+  .result-box{
+    background:var(--accent-soft);border:1px solid var(--line);border-radius:18px;
+    padding:18px 22px;margin-top:6px;
+  }
+  .result-box p{margin:0;color:var(--ink)}
+  .result-box b{color:var(--accent-ink)}
+  .result-box ul{margin:0;padding:0;list-style:none}
+  .result-box li{position:relative;padding:0 0 8px 24px;color:var(--ink)}
+  .result-box li:last-child{padding-bottom:0}
+  .result-box li::before{
+    content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;
+    background:var(--accent);opacity:.8;
+  }
+  .detail-in .tags{margin-top:8px}
+
+  /* detail table of contents — left rail on desktop, chips on phones */
+  .detail-toc[hidden]{display:none}
+  .detail-layout.has-toc{
+    max-width:1052px;margin:0 auto;padding:0 22px;
+    display:grid;grid-template-columns:196px minmax(0,776px);
+    gap:36px;justify-content:center;align-items:start;
+  }
+  .detail-layout.has-toc .detail-in{margin:0;padding-left:0;padding-right:0}
+  .detail-toc{
+    position:sticky;top:96px;margin-top:44px;z-index:auto;
+    background:none;border-bottom:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .toc-short{display:none}
+  .detail-toc .toc-label{
+    font-family:var(--hand);font-size:1.3rem;color:var(--accent-ink);
+    margin:0 0 8px 12px;transform:rotate(-1.2deg);transform-origin:left center;
+  }
+  .detail-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .toc-link{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    font:inherit;font-size:.93rem;font-weight:500;color:var(--muted);
+    background:none;border:1px solid transparent;border-radius:999px;
+    padding:7px 12px;cursor:pointer;line-height:1.45;
+    transition:background .15s,color .15s;
+  }
+  .toc-link::before{
+    content:"";flex:none;width:7px;height:7px;border-radius:50%;
+    background:var(--faint);opacity:.55;transition:background .15s,opacity .15s;
+  }
+  .toc-link:hover,.toc-link:focus-visible{color:var(--accent-ink);background:var(--accent-soft);outline:none}
+  .toc-link.active{color:var(--accent-ink);font-weight:700;background:var(--accent-soft);border-color:var(--line)}
+  .toc-link.active::before{background:var(--accent);opacity:1}
+  @media (max-width:980px){
+    .detail-layout.has-toc{display:block;max-width:820px;padding:0}
+    .detail-layout.has-toc .detail-in{padding:26px 22px calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .detail-toc{
+      top:57px;z-index:1;margin-top:0;padding:10px 22px 12px;
+      background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .detail-toc .toc-label{display:none}
+    .toc-full{display:none}
+    .toc-short{display:inline}
+    .detail-toc ul{flex-direction:row;flex-wrap:wrap;gap:6px}
+    .toc-link{
+      width:auto;font-size:.86rem;padding:5px 12px;
+      background:var(--surface);border-color:var(--line);
+    }
+    .toc-link::before{display:none}
+    .toc-link.active{border-color:var(--accent)}
+  }
+
+  /* detail media: demo video + diagrams */
+  .detail-video,.detail-figure{margin:14px 0 8px}
+  .detail-video video{
+    display:block;width:100%;aspect-ratio:960/612;background:#1c1712;
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
+  }
+  .detail-video.wide video{aspect-ratio:16/9}
+  .detail-video.sim video{aspect-ratio:854/702}
+  .detail-figure .zoom{
+    display:block;width:100%;padding:10px;background:#fffdf8;cursor:zoom-in;
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
+  }
+  .detail-figure .zoom:hover,.detail-figure .zoom:focus-visible{border-color:var(--accent);outline:none}
+  .detail-figure img{display:block;width:100%;height:auto;border-radius:10px}
+  .detail-video figcaption,.detail-figure figcaption{
+    color:var(--faint);font-size:.9rem;margin-top:8px;text-align:center;
+  }
+  .lightbox{
+    position:fixed;inset:0;z-index:120;background:rgba(28,20,14,.93);
+    display:flex;align-items:center;justify-content:center;padding:14px;
+  }
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:100%;max-height:94dvh;object-fit:contain;background:#fff;border-radius:12px}
+  .lightbox-close{
+    position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:1.4rem;line-height:1;cursor:pointer;
+  }
+
+  /* control-architecture spec labels + hurdle-crossing stage sequence */
+  .detail-in h4{
+    font-family:var(--serif);color:var(--heading);font-weight:700;
+    font-size:1.12rem;margin:24px 0 8px;
+  }
+  .arch-specs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;list-style:none}
+  .arch-specs li{
+    font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--accent-ink);
+    background:var(--accent-soft);border:1px solid var(--line);
+    padding:3px 12px;border-radius:999px;line-height:1.6;
+  }
+  .stage-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px 14px;margin:18px 0 10px;padding:0;list-style:none;
+  }
+  .stage{margin:0;min-width:0}
+  .stage .zoom{
+    display:block;width:100%;padding:0;overflow:hidden;cursor:zoom-in;
+    background:#22384d;border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow-sm);
+  }
+  .stage .zoom:hover,.stage .zoom:focus-visible{border-color:var(--accent);outline:none}
+  .stage .zoom img{display:block;width:100%;aspect-ratio:1.14;object-fit:cover}
+  .stage figcaption{
+    display:flex;gap:8px;align-items:flex-start;
+    color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:7px;
+  }
+  .stage .stage-no{
+    flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff8ef;font-weight:700;font-size:.8rem;
+  }
+  .stage figcaption b{color:var(--ink)}
+  @media (max-width:640px){
+    .stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+    .stage-grid>li:last-child{grid-column:1/-1}
+    .stage-grid>li:last-child .zoom img{aspect-ratio:16/8.5;object-position:center 42%}
+    .stage figcaption{font-size:.82rem}
+  }
+
+  @media (max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:34px;padding-top:38px}
+    .collage{max-width:560px}
+  }
+  @media (max-width:760px){
+    .edu-grid,.skill-grid,.card-grid{grid-template-columns:1fr}
+    .card.row,.card.row.flip{grid-template-columns:minmax(0,1fr)}
+    .card.row.flip .card-media{order:0}
+    .card-media{min-height:0;aspect-ratio:16/10}
+    .card-body{padding:22px 22px 20px}
+    .edu-logo .logo-penn{height:36px}
+    .edu-flag svg{width:56px}
+    section{padding-top:46px;scroll-margin-top:104px}
+    .nav-links{margin-left:0}
+    .collage{gap:10px}
+    figure.polaroid{padding:6px 6px 2px}
+    figure.polaroid figcaption{font-size:1.05rem}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page navigation">
+  <div class="wrap nav-in">
+    <a class="brand" href="#intro">Zhixin Yin<span>· Lukas</span></a>
+    <div class="nav-links">
+      <a href="#intro">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#internships">Internships</a>
+      <a href="#projects">Projects</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="intro">
+  <div class="wrap hero-in">
+    <div>
+      <p class="hero-hello">hey, nice to meet you —</p>
+      <h1>I'm Zhixin Yin, <em>most people call me Lukas.</em></h1>
+      <p class="hero-intro">
+        I'm originally from Chengdu, China, but the last few years have taken me pretty far from
+        home: first to Munich, Germany, and now to the US. I did my bachelor's in mechanical
+        engineering at the Technical University of Munich, and I'm now a master's student at the
+        University of Pennsylvania, studying MEAM (Mechanical Engineering and Applied Mechanics)
+        with a concentration in robotics and control.
+      </p>
+      <p class="hero-intro">
+        Moving from Asia to Europe to America has given me a pretty international life — and
+        somewhere between classes, internships, projects, and a lot of traveling, I figured out
+        what I actually love: <strong>robot motion control and planning</strong>.
+      </p>
+      <p class="hero-intro">
+        <span class="soft">These days, the thread running through my work is taking robots from
+        simulation into the real world — from humanoid locomotion over complex terrain and
+        autonomous RoboRacer cars, to a welding-robot perception and motion-control system that's
+        now running on a factory floor.</span>
+      </p>
+      <div class="hero-route" aria-label="Chengdu to Munich to Philadelphia">
+        <span class="stop">Chengdu</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="stop">Munich</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="stop">Philadelphia</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="#internships">Internships</a>
+      </div>
+    </div>
+
+    <div class="collage" aria-label="Photos from Lukas's travels">
+      <div class="flags" role="img" aria-label="Hand-drawn flags of China, Germany, and the United States — Chengdu, Munich, Philadelphia">
+        <figure class="flag flag-cn">
+          <svg viewBox="0 0 120 82" aria-hidden="true">
+            <path d="M7 12 Q34 5 62 9 T113 8 L111 68 Q82 75 55 70 T9 72 Z" fill="#e2492f"/>
+            <path d="M10 16 Q40 10 68 13 T110 13 M11 64 Q45 68 76 65 T109 63" fill="none" stroke="#c93a24" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <path d="M24 20 l3.4 7.6 8.2.7 -6.2 5.4 1.9 8 -7.3-4.3 -7 4.3 1.8-8 -6.2-5.4 8.2-.7 Z" fill="#ffd94d"/>
+            <g fill="#ffd94d">
+              <path d="M43 16 l1.5 3.4 3.7.3 -2.8 2.4.9 3.6 -3.3-1.9 -3.2 1.9.8-3.6 -2.8-2.4 3.7-.3 Z"/>
+              <path d="M48 26 l1.5 3.4 3.7.3 -2.8 2.4.9 3.6 -3.3-1.9 -3.2 1.9.8-3.6 -2.8-2.4 3.7-.3 Z"/>
+              <path d="M48 37 l1.5 3.4 3.7.3 -2.8 2.4.9 3.6 -3.3-1.9 -3.2 1.9.8-3.6 -2.8-2.4 3.7-.3 Z"/>
+              <path d="M43 47 l1.5 3.4 3.7.3 -2.8 2.4.9 3.6 -3.3-1.9 -3.2 1.9.8-3.6 -2.8-2.4 3.7-.3 Z"/>
+            </g>
+            <path d="M7 12 Q34 5 62 9 T113 8 L111 68 Q82 75 55 70 T9 72 Z" fill="none" stroke="#8a4a35" stroke-width="2.6" stroke-linejoin="round" opacity=".65"/>
+          </svg>
+          <figcaption>Chengdu</figcaption>
+        </figure>
+        <figure class="flag flag-de">
+          <svg viewBox="0 0 120 82" aria-hidden="true">
+            <path d="M8 10 Q38 5 66 8 T112 9 L111 29 Q80 25 52 28 T9 30 Z" fill="#3a3436"/>
+            <path d="M9 30 Q40 26 66 29 T111 29 L110 50 Q78 54 50 50 T10 51 Z" fill="#dd3b2f"/>
+            <path d="M10 51 Q42 47 68 50 T110 50 L109 70 Q76 74 48 70 T11 71 Z" fill="#f2b705"/>
+            <path d="M14 18 Q48 14 84 16 M15 40 Q50 37 88 39 M16 61 Q52 58 90 60" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".28"/>
+            <path d="M8 10 Q38 5 66 8 T112 9 L109 70 Q76 74 48 70 T11 71 Z" fill="none" stroke="#8a4a35" stroke-width="2.6" stroke-linejoin="round" opacity=".65"/>
+          </svg>
+          <figcaption>Munich</figcaption>
+        </figure>
+        <figure class="flag flag-us">
+          <svg viewBox="0 0 120 82" aria-hidden="true">
+            <path d="M8 11 Q38 6 66 9 T112 8 L111 70 Q80 74 52 70 T9 71 Z" fill="#fdf6ea"/>
+            <g fill="#d94f43">
+              <path d="M8 11 Q38 6 66 9 T112 8 L112 17 Q80 15 52 17 T9 18 Z"/>
+              <path d="M9 27 Q42 24 70 26 T111 26 L111 35 Q78 33 50 35 T9 36 Z"/>
+              <path d="M9 44 Q42 41 70 43 T111 43 L111 52 Q78 50 50 52 T9 53 Z"/>
+              <path d="M9 61 Q42 59 70 60 T111 60 L111 70 Q80 74 52 70 T9 71 Z"/>
+            </g>
+            <path d="M8 11 Q30 8 52 10 L52 42 Q30 40 9 42 Z" fill="#33518f"/>
+            <g fill="#fdf6ea">
+              <circle cx="17" cy="17" r="2.2"/><circle cx="27" cy="16" r="2.2"/><circle cx="37" cy="16" r="2.2"/><circle cx="46" cy="17" r="2.2"/>
+              <circle cx="22" cy="24" r="2.2"/><circle cx="32" cy="23" r="2.2"/><circle cx="42" cy="24" r="2.2"/>
+              <circle cx="17" cy="31" r="2.2"/><circle cx="27" cy="30" r="2.2"/><circle cx="37" cy="30" r="2.2"/><circle cx="46" cy="31" r="2.2"/>
+              <circle cx="22" cy="37" r="2.2"/><circle cx="32" cy="36" r="2.2"/><circle cx="42" cy="37" r="2.2"/>
+            </g>
+            <path d="M8 11 Q38 6 66 9 T112 8 L111 70 Q80 74 52 70 T9 71 Z" fill="none" stroke="#8a4a35" stroke-width="2.6" stroke-linejoin="round" opacity=".65"/>
+          </svg>
+          <figcaption>Philadelphia</figcaption>
+        </figure>
+      </div>
+      <figure class="polaroid ph-main">
+        <img src="assets/6665272a14.jpg" alt="Lukas standing by the sea in Barcelona at sunset, wearing a sage-green sweatshirt" />
+        <figcaption>Barcelona, by the sea at sunset</figcaption>
+      </figure>
+      <figure class="polaroid ph-ny">
+        <img src="assets/e0fe07f24b.jpg" alt="Lukas in a long coat and knit hat in Times Square, New York, at night" loading="lazy" />
+        <figcaption>New York</figcaption>
+      </figure>
+      <figure class="polaroid ph-london">
+        <img src="assets/7d382cd981.jpg" alt="Lukas taking a selfie with Big Ben and Westminster Bridge in London behind him" loading="lazy" />
+        <figcaption>London</figcaption>
+      </figure>
+      <figure class="polaroid ph-paris">
+        <img src="assets/2ea7a37ebc.jpg" alt="Lukas leaning on a marble balustrade inside the ornate Palais Garnier opera house in Paris" loading="lazy" />
+        <figcaption>Paris</figcaption>
+      </figure>
+    </div>
+  </div>
+
+</header>
+
+<main class="wrap">
+
+  <section id="education">
+    <div class="sec-head"><h2>Education</h2><span class="sec-note">where I've studied</span></div>
+    <p class="sec-lead">From a mechanical engineering bachelor's in Munich to a robotics-and-control master's in Philadelphia — a path from how machines are built to how they move and decide.</p>
+    <div class="edu-grid">
+      <article class="edu">
+        <div class="edu-head">
+          <span class="edu-logo"><img class="logo-penn" src="assets/c23752baa2.svg" alt="University of Pennsylvania logo" /></span>
+          <figure class="edu-flag flag-us" role="img" aria-label="Hand-drawn flag of the United States">
+            <svg viewBox="0 0 120 82" aria-hidden="true">
+              <path d="M8 11 Q38 6 66 9 T112 8 L111 70 Q80 74 52 70 T9 71 Z" fill="#fdf6ea"/>
+              <g fill="#d94f43">
+                <path d="M8 11 Q38 6 66 9 T112 8 L112 17 Q80 15 52 17 T9 18 Z"/>
+                <path d="M9 27 Q42 24 70 26 T111 26 L111 35 Q78 33 50 35 T9 36 Z"/>
+                <path d="M9 44 Q42 41 70 43 T111 43 L111 52 Q78 50 50 52 T9 53 Z"/>
+                <path d="M9 61 Q42 59 70 60 T111 60 L111 70 Q80 74 52 70 T9 71 Z"/>
+              </g>
+              <path d="M8 11 Q30 8 52 10 L52 42 Q30 40 9 42 Z" fill="#33518f"/>
+              <g fill="#fdf6ea">
+                <circle cx="17" cy="17" r="2.2"/><circle cx="27" cy="16" r="2.2"/><circle cx="37" cy="16" r="2.2"/><circle cx="46" cy="17" r="2.2"/>
+                <circle cx="22" cy="24" r="2.2"/><circle cx="32" cy="23" r="2.2"/><circle cx="42" cy="24" r="2.2"/>
+                <circle cx="17" cy="31" r="2.2"/><circle cx="27" cy="30" r="2.2"/><circle cx="37" cy="30" r="2.2"/><circle cx="46" cy="31" r="2.2"/>
+                <circle cx="22" cy="37" r="2.2"/><circle cx="32" cy="36" r="2.2"/><circle cx="42" cy="37" r="2.2"/>
+              </g>
+              <path d="M8 11 Q38 6 66 9 T112 8 L111 70 Q80 74 52 70 T9 71 Z" fill="none" stroke="#8a4a35" stroke-width="2.6" stroke-linejoin="round" opacity=".65"/>
+            </svg>
+            <figcaption>Philadelphia</figcaption>
+          </figure>
+        </div>
+        <span class="when">Aug 2025 – May 2027 · Philadelphia, USA</span>
+        <h3>University of Pennsylvania</h3>
+        <p class="degree">M.S. in Mechanical Engineering and Applied Mechanics (MEAM), concentration in Robotics and Control</p>
+        <p class="gpa">GPA <b>4.0</b> / 4.0</p>
+        <div class="coursework">
+          <h4>Representative coursework</h4>
+          <ul class="tags">
+            <li>Introduction in Robotics</li><li>Advanced Robotics</li><li>Machine Learning</li>
+            <li>Distributed Robotics</li><li>Control and Optimization with Applications in Robotics</li>
+          </ul>
+        </div>
+      </article>
+      <article class="edu sage">
+        <div class="edu-head">
+          <span class="edu-logo"><img class="logo-tum" src="assets/2910611020.svg" alt="Technical University of Munich (TUM) logo" /></span>
+          <figure class="edu-flag flag-de" role="img" aria-label="Hand-drawn flag of Germany">
+            <svg viewBox="0 0 120 82" aria-hidden="true">
+              <path d="M8 10 Q38 5 66 8 T112 9 L111 29 Q80 25 52 28 T9 30 Z" fill="#3a3436"/>
+              <path d="M9 30 Q40 26 66 29 T111 29 L110 50 Q78 54 50 50 T10 51 Z" fill="#dd3b2f"/>
+              <path d="M10 51 Q42 47 68 50 T110 50 L109 70 Q76 74 48 70 T11 71 Z" fill="#f2b705"/>
+              <path d="M14 18 Q48 14 84 16 M15 40 Q50 37 88 39 M16 61 Q52 58 90 60" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".28"/>
+              <path d="M8 10 Q38 5 66 8 T112 9 L109 70 Q76 74 48 70 T11 71 Z" fill="none" stroke="#8a4a35" stroke-width="2.6" stroke-linejoin="round" opacity=".65"/>
+            </svg>
+            <figcaption>Munich</figcaption>
+          </figure>
+        </div>
+        <span class="when">Oct 2021 – May 2025 · Munich, Germany</span>
+        <h3>Technical University of Munich</h3>
+        <p class="degree">B.S. in Mechanical Engineering</p>
+        <p class="gpa">GPA <b>3.89</b> / 4.0</p>
+        <div class="coursework">
+          <h4>Representative coursework</h4>
+          <ul class="tags">
+            <li>Dynamics</li><li>Mechanics of Materials</li><li>Principles of Control</li>
+            <li>Systems Theory</li><li>Autonomous Driving Technology</li><li>Fundamentals of Information Technology</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><span class="sec-note">tools I reach for</span></div>
+    <p class="sec-lead">The toolbox behind the motion-control work: implementing algorithms, validating them in simulation, getting them onto real hardware — and working across three languages.</p>
+    <div class="skill-grid">
+      <div class="skill">
+        <h3>Programming &amp; robot systems</h3>
+        <p>Control and planning algorithms, robot software, and learning frameworks.</p>
+        <ul class="tags">
+          <li>Python</li><li>C++</li><li>MATLAB</li><li>ROS 2</li><li>Linux</li>
+          <li>Git</li><li>PyTorch</li><li>NumPy</li><li>CuRobo</li><li>Pinocchio</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Simulation &amp; design</h3>
+        <p>Dynamics simulation, robot visualization and debugging, mechanical design and analysis.</p>
+        <ul class="tags">
+          <li>MuJoCo</li><li>Gazebo</li><li>RViz</li><li>Isaac Lab</li>
+          <li>Foxglove</li><li>SolidWorks</li><li>Abaqus</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Embedded</h3>
+        <p>Motor drives, sensor fusion, and closed-loop control on microcontroller platforms.</p>
+        <ul class="tags">
+          <li>Embedded C</li><li>Arduino</li><li>ATmega</li><li>ESP32</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Languages</h3>
+        <p>All three work for studying and for the job — handy after living in China, Germany, and the US.</p>
+        <ul class="tags">
+          <li class="lang">Mandarin Chinese (native)</li>
+          <li class="lang">English · IELTS 7.5</li>
+          <li class="lang">Deutsch · C1, TestDaF full marks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head"><h2>Timeline</h2><span class="sec-note">the short version</span></div>
+    <p class="sec-lead">Education and internships on one thread: Munich → Philadelphia → Beijing.</p>
+    <ol class="timeline">
+      <li class="sage">
+        <span class="dot"></span>
+        <span class="when">Oct 2021 – May 2025</span>
+        <h3>Technical University of Munich — B.S. Mechanical Engineering</h3>
+        <p>Bachelor's in mechanical engineering, GPA 3.89/4.0. Along the way, two research projects at a TUM institute: temperature-field prediction for metal 3D printing, and an omnidirectional mobile robot.</p>
+        <span class="place">Munich, Germany</span>
+      </li>
+      <li class="sage">
+        <span class="dot"></span>
+        <span class="when">Jan – Apr 2025</span>
+        <h3>TEnergie Service GmbH — Electrical / Logistics Intern</h3>
+        <p>Fault diagnosis and repair of Sungrow SHRT solar inverters, electrical testing and firmware upgrades, and 2,000+ inspection and repair reports organized in Odoo ERP.</p>
+        <span class="place">Munich, Germany</span>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <span class="when">Aug 2025 – May 2027</span>
+        <h3>University of Pennsylvania — M.S. MEAM, Robotics and Control concentration</h3>
+        <p>Master's in progress, GPA 4.0/4.0. Research and projects spanning humanoid motion control, autonomous racing, quadrotor planning, and robot-arm grasping.</p>
+        <span class="place">Philadelphia, USA</span>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <span class="when">May – Aug 2026</span>
+        <h3>Xiaoyubot Technology Co., Ltd. — Robotics Motion Control Algorithm Intern</h3>
+        <p>Led the perception and motion-control rebuild for a UR12e welding robot: developed an MPPI real-time obstacle-avoidance algorithm that reached a 93% success rate in lab testing and is now deployed in the factory; also worked on Diffusion Policy weld-pose generation and WBC external-axis coordination.</p>
+        <span class="place">Beijing, China</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="internships">
+    <div class="sec-head"><h2>Internships</h2><span class="sec-note">work that shipped</span></div>
+    <p class="sec-lead">Two internships: motion-control algorithms for a welding robot on a real production line, and electrical testing and repair in Munich. Click a card for the details.</p>
+    <div class="row-list" id="internship-cards"></div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="sec-note">things I've built</span></div>
+    <p class="sec-lead">Six projects across humanoid robots, autonomous racing, flying and mobile robots, robot-arm grasping, and physics-informed learning. Click a card for the background, approach, and results.</p>
+    <div class="row-list" id="project-cards"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Get in touch</h2><span class="sec-note">say hello</span></div>
+    <p class="sec-lead">Feel free to reach out — I'd love to talk robots, control, or opportunities.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:yin5@seas.upenn.edu">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
+        <span class="contact-text">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">yin5@seas.upenn.edu</span>
+        </span>
+      </a>
+      <a class="contact-card sage" href="tel:+12677011955">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="contact-text">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">(267) 701-1955</span>
+        </span>
+      </a>
+      <a class="contact-card sage" href="https://www.linkedin.com/in/zhixin-lukas-yin-31a725303/" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </span>
+        <span class="contact-text">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">Zhixin (Lukas) Yin</span>
+        </span>
+        <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="contact-card" href="https://github.com/YinLukas" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </span>
+        <span class="contact-text">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">YinLukas</span>
+        </span>
+        <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f-name">Zhixin Yin · Lukas</p>
+    <p>Robot motion control &amp; planning — M.S. student in MEAM (robotics and control) at the University of Pennsylvania.</p>
+    <p class="f-route">Chengdu → Munich → Philadelphia, and wherever robots go next.</p>
+  </div>
+</footer>
+
+<!-- detail overlay -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="detail-bar">
+    <div class="wrap detail-bar-in">
+      <button class="back-btn" id="detail-back" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back
+      </button>
+      <span class="detail-kind" id="detail-kind"></span>
+    </div>
+  </div>
+  <div class="detail-layout" id="detail-layout">
+  <nav class="detail-toc" id="detail-toc" aria-label="On this page" hidden></nav>
+  <div class="detail-in">
+    <span class="when" id="detail-when"></span>
+    <h2 id="detail-title" tabindex="-1"></h2>
+    <p class="org" id="detail-org"></p>
+    <p class="detail-company" id="detail-company"></p>
+    <ul class="tags" id="detail-tags"></ul>
+    <figure class="detail-photo" id="detail-photo" hidden><img id="detail-img" alt="" /></figure>
+    <h3>The setup</h3>
+    <p id="detail-bg"></p>
+    <div id="detail-custom" hidden></div>
+    <div id="detail-default">
+      <h3>How I approached it</h3>
+      <ul class="points" id="detail-points"></ul>
+      <h3>Where it landed</h3>
+      <div class="result-box"><p id="detail-result"></p></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- enlarged diagram viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged diagram" hidden>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close enlarged diagram">&times;</button>
+  <img id="lightbox-img" alt="" />
+</div>
+
+<script>
+/* ---------- content ---------- */
+var ENTRIES = [
+  {
+    id:'xiaoyu', kind:'internship', section:'internships', featured:true,
+    when:'May – Aug 2026 · Beijing, China',
+    title:'Xiaoyubot Technology Co., Ltd. — Robotics Motion Control Algorithm Intern',
+    org:'AI Department · UR12e welding robot perception-to-motion-control pipeline',
+    company:{logo:'assets/0483333ebf.webp', alt:'Xiaoyubot logo', label:'Customer case study', url:'https://www.xiaoyubot.com/en/customer-cases/beipao'},
+    img:{src:'assets/246f7c1870.jpg', alt:'A UR welding robot arm welding with bright sparks flying in a dark factory', pos:'50% 50%'},
+    desc:'Led the perception and motion-control rebuild for a UR12e welding robot: developed an MPPI-based real-time obstacle-avoidance algorithm, reaching a 93% success rate in lab testing, with the feature now live in the factory. Also contributed to Diffusion Policy weld-pose generation (95% on existing data) and built a WBC framework for external-axis coordinated welding. Demo video and MPPI deep-dive inside.',
+    tags:['MPPI','Real-time obstacle avoidance','Diffusion Policy','WBC','CuRobo'],
+    bg:'Industrial welding asks a lot of a robot — perception, obstacle avoidance, and end-effector precision all have to hold up on a real production line. This internship centered on a UR12e welding robot, with the goal of rebuilding its perception and motion-control system and getting the new capability actually deployed in the factory.',
+    toc:[
+      {id:'__top', label:'Overview'},
+      {id:'xy-video', label:'Demo video'},
+      {id:'xy-mppi', label:'MPPI'},
+      {id:'xy-diffusion', label:'Diffusion Policy'},
+      {id:'xy-wbc', label:'External-axis WBC', short:'WBC'},
+      {id:'xy-results', label:'Results'}
+    ],
+    detailHTML: `
+      <h3 id="xy-video" tabindex="-1">Demo video</h3>
+      <figure class="detail-video wide">
+        <video controls playsinline preload="metadata" poster="assets/50f1b0e3bc.jpg" src="assets/1346e8adf3.mp4" aria-label="Demo video: welding robot arm threading between steel plates with real-time dynamic obstacle avoidance on the production cell"></video>
+        <figcaption>Real-time dynamic obstacle avoidance on the production welding cell (footage from Xiaoyubot's Beipao customer case, trimmed and cleaned for this page).</figcaption>
+      </figure>
+      <h3 id="xy-mppi" tabindex="-1">MPPI — real-time obstacle avoidance</h3>
+      <p>I led the perception and motion-control rebuild for the UR12e, and its centerpiece is a real-time obstacle-avoidance layer built on <strong>MPPI (Model Predictive Path Integral)</strong> control. This is the part that lets the arm thread itself between steel plates and fixtures on its way to a weld point, reacting to the cell as it actually is — not as a CAD model says it should be.</p>
+      <h4>Why MPPI, not classical MPC</h4>
+      <p>Classical MPC re-solves a receding-horizon optimization problem every control cycle, usually with a gradient-based iterative solver descending the cost function. That works beautifully when the cost is smooth and well behaved — but a welding cell is neither. Steel plates, clamps, and workpiece geometry make the collision cost <strong>highly non-convex and non-smooth</strong>: there are many local minima (pass to the left of a plate, to the right, or over the top), and the penalty rises like a cliff as the arm approaches a surface. A gradient solver can get trapped in the wrong local optimum, converge inconsistently from one frame to the next, and take an unpredictable amount of time to solve — exactly the failure modes you cannot afford with a welding torch moving next to steel.</p>
+      <p>MPPI, introduced by Williams and colleagues, keeps the receding-horizon idea but replaces the solver with <strong>sampling</strong>. Each cycle, the nominal control sequence is perturbed with Gaussian noise to produce a batch of candidate sequences; every candidate is rolled forward through the model and scored with the cost function; and the nominal sequence is updated as a softmax-weighted average of the samples, with weights proportional to exp(&minus;cost/&lambda;) — so low-cost trajectories dominate the update and colliding ones are effectively ignored. Because no gradient is ever taken, non-convex and even discontinuous costs are fine. The rollouts are independent, so they parallelize naturally on a GPU, and a single sampling pass replaces the solver's inner iteration loop, which makes the compute time per cycle <strong>predictable</strong>. Robustness to ugly costs plus predictable timing is why we chose MPPI for this cell.</p>
+      <h4>How it works here</h4>
+      <p>We sample in <strong>joint-acceleration space</strong>: over each prediction horizon, candidate joint-acceleration sequences are drawn around the nominal, then <strong>integrated into complete joint trajectories</strong> — full position and velocity profiles the arm can actually execute — and each complete trajectory is scored as a whole.</p>
+      <p>Perception runs alongside the motion. While the arm moves, the upstream <strong>FS algorithm stitches the incoming point clouds together and converts them into a voxel map</strong> of the cell; MPPI's collision evaluation queries this map, so avoidance reacts to the scanned geometry of plates and fixtures as the robot sees it.</p>
+      <p>Sampling needs a good center to sample around. From the <strong>first frame's local perception</strong>, we use cuRobo's <strong>MotionGeneration</strong> library to generate a <strong>global reference trajectory</strong> to the weld target; from then on, MPPI samples around that reference, locally deforming it around obstacles as fresh perception arrives instead of searching from scratch every cycle. The cost function has three terms:</p>
+      <ul class="points">
+        <li><strong>Obstacle avoidance</strong> — penalizes trajectories that approach or collide with occupied voxels in the map, keeping clearance from plates and fixtures;</li>
+        <li><strong>Reference tracking</strong> — keeps the sampled trajectory close to the cuRobo reference, so local detours still make progress toward the weld point;</li>
+        <li><strong>Smoothness</strong> — penalizes abrupt changes along the trajectory, so the executed motion stays smooth rather than jittery.</li>
+      </ul>
+      <h4>Latency fixes</h4>
+      <p>The first version had a very practical enemy: <strong>compute latency</strong>. By the time a horizon finished solving, the arm had already moved on, so it was executing a plan computed for where it used to be — which showed up as motion jitter and end-effector convergence problems near the target. Three changes fixed it:</p>
+      <ul class="points">
+        <li><strong>Open-loop lookahead planning</strong> — plan ahead for where the arm will be when the trajectory actually executes, rather than where it was when the sensor frame was captured;</li>
+        <li><strong>Overlap between consecutive horizons</strong> — each new horizon overlaps the tail of the previous one, so successive plans share a common stretch and stitch together continuously instead of restarting cold every cycle;</li>
+        <li><strong>Hermite interpolation smoothing</strong> — the executed trajectory is passed through Hermite interpolation, keeping position and velocity continuous across horizon boundaries.</li>
+      </ul>
+      <p>Together, these removed the latency-induced instability: the avoidance reached a <strong>93% success rate</strong> in lab testing, and the feature is now <strong>deployed in the factory</strong>.</p>
+      <h3 id="xy-diffusion" tabindex="-1">Diffusion Policy — weld-torch pose adjustment</h3>
+      <p>MPPI gets the arm to the weld safely; a second learned component decides <strong>how the torch should be angled once it is there</strong>. I helped design this diffusion model for weld-pose planning during the weld-seam search stage, and contributed to the offline batch data generation behind it.</p>
+      <figure class="detail-video sim">
+        <video controls playsinline preload="metadata" poster="assets/cde25de739.jpg" src="assets/458672f2db.mp4" aria-label="Simulation playback of generated torch-pose candidates over the workpiece point cloud, with candidate orientations shown in blue"></video>
+        <figcaption>Simulation playback of generated torch-pose candidates over the workpiece point cloud (green), with candidate orientations shown in blue.</figcaption>
+      </figure>
+      <h4>The problem: the theoretically ideal angle is often not executable</h4>
+      <p>Every welding task starts by selecting a specific welding process, and each process comes with a <strong>theoretically optimal torch angle</strong> — the orientation that gives the best weld quality on paper. In practice, though, the workpiece is rarely a flat plate in open space. Holding that theoretical pose along the whole seam can make the robot <strong>unable to reach</strong> part of the seam, push joints <strong>past their limits</strong>, or drive the torch <strong>into the workpiece itself</strong>. So instead of executing the theoretical pose as-is, we take a data-driven approach: given the workpiece geometry, the model predicts <strong>how much to adjust the theoretical pose</strong> at each point along the seam so the result stays close to the process ideal while remaining physically executable.</p>
+      <p>Concretely, the model takes three inputs — the <strong>workpiece point cloud</strong>, the <strong>seam waypoint positions</strong>, and the <strong>theoretical pose at each waypoint</strong> — and outputs a <strong>two-degree-of-freedom pose correction</strong> for every waypoint. Which two angles get corrected depends on the seam orientation: for a <strong>horizontal seam</strong> the model predicts <strong>roll and yaw</strong> corrections, and for a <strong>vertical seam</strong> it predicts <strong>roll and pitch</strong> corrections.</p>
+      <h4>Why a diffusion model</h4>
+      <p>The reason for choosing diffusion is that this problem is fundamentally <strong>multimodal</strong>: at a given welding position there is usually not one single feasible torch pose, but several — tilting away from an obstacle in one direction or another, or reaching the same point through a different <strong>IK branch</strong>. A deterministic regression trained with MSE handles this badly: faced with multiple valid answers, it tends to <strong>average them into a compromise pose that is itself infeasible</strong> — the mean of two collision-free orientations can point the torch straight into the steel. A diffusion model instead learns the distribution of feasible corrections, so starting from <strong>different initial noise</strong> it can generate <strong>multiple distinct candidate trajectories</strong> in one pass, keeping the alternatives separate rather than blending them away.</p>
+      <h4>Architecture: Local PointNet + FiLM residual MLP</h4>
+      <p>On the perception side, we designed a <strong>per-waypoint Local PointNet</strong>. Centered on each seam waypoint, it looks up a local neighborhood in the workpiece point cloud and extracts local geometric features through a <strong>shared MLP followed by max pooling</strong>, so every waypoint gets a feature describing the surface and obstacles immediately around it. The neighborhood search uses <strong>anisotropic kNN</strong>: distances along the seam direction are deliberately stretched, which biases the search toward points <strong>perpendicular to the seam</strong> — exactly where the workpiece surfaces and obstacles that constrain the torch angle actually are.</p>
+      <p>The denoising network deliberately avoids a heavy Transformer or temporal U-Net. Instead it is a <strong>per-point FiLM residual MLP</strong>: each waypoint denoises independently, conditioned on its own <strong>local point-cloud features, theoretical pose, surface features, and current noisy pose</strong>, while the <strong>diffusion timestep and the global point-cloud feature</strong> are injected through FiLM modulation. This keeps the model <strong>lightweight</strong> and avoids imposing unnecessary temporal coupling across what are, in the end, short seam sequences.</p>
+      <h4>Inference and candidate selection</h4>
+      <p>At inference time, <strong>DDIM sampling from multiple random noise seeds</strong> produces several candidate pose-correction trajectories for the same seam. Selection then happens in two stages: candidates are first ranked by <strong>trajectory smoothness</strong>, and the survivors are verified against reality — <strong>true IK, joint limits, and point-cloud collision checking</strong> — before the final executable pose trajectory is chosen. The learned model proposes; the physics checks dispose.</p>
+      <h3 id="xy-wbc" tabindex="-1">External-axis WBC</h3>
+      <ul class="points">
+        <li><strong>WBC external-axis coordination:</strong> designed and built a whole-body control (WBC) framework that coordinates external axes with the welding robot — for rail and cantilever setups, supporting continuous and circular welding.</li>
+      </ul>
+      <h3 id="xy-results" tabindex="-1">Where it landed</h3>
+      <div class="result-box"><p>The MPPI real-time obstacle-avoidance algorithm reached a <b>93% success rate</b> in lab testing and the feature is now <b>deployed in the factory</b>; the Diffusion Policy reached <b>95% success</b> on existing data.</p></div>`
+  },
+  {
+    id:'tenergie', kind:'internship', section:'internships',
+    when:'Jan – Apr 2025 · Munich, Germany',
+    title:'TEnergie Service GmbH — Electrical / Logistics Intern',
+    org:'After-sales service team · Sungrow SHRT solar inverters',
+    company:{logo:'assets/46426f9cd9.png', alt:'TEnergie Service logo', label:'Company website', url:'https://tenergie-service.de/en/uber-uns/'},
+    desc:'Fault diagnosis and repair of Sungrow SHRT solar inverters, insulation and high-voltage testing, firmware upgrades, and 2,000+ inspection and repair reports organized in Odoo ERP.',
+    tags:['Fault diagnosis','Electrical testing','Firmware','Odoo ERP'],
+    bg:'An engineering internship during my Munich bachelor\u2019s, joining the after-sales service team working on Sungrow SHRT solar inverters — inspection, repair, and data archiving. A stretch where electrical-engineering fundamentals met real products and real processes.',
+    points:[
+      '<strong>Fault diagnosis &amp; repair:</strong> worked with the after-sales team on diagnosing and repairing Sungrow SHRT-series solar inverters.',
+      '<strong>Systematic electrical testing:</strong> ran DC/AC insulation tests and high-voltage verification, plus firmware upgrades, restoring inverter function while meeting safety standards.',
+      '<strong>Data &amp; process:</strong> wrote and organized inspection and repair reports in Odoo ERP, supporting traceability and continuous improvement of the repair process.'
+    ],
+    result:'Organized <b>2,000+</b> detailed inspection and repair reports, supporting traceability and continuous improvement of the repair workflow.'
+  },
+  {
+    id:'humanoid', kind:'project', section:'projects', featured:true,
+    when:'Sep 2026 – present · University of Pennsylvania',
+    title:'Terrain-Aware Humanoid Walking over Stairs and Hurdles',
+    org:'MEAM 5170 group project (Group 10, with Janet Shen and Junjian Hu) · OpenLoong platform',
+    img:{src:'assets/596ebed7f7.jpg', alt:'Simulation of a humanoid robot stepping over an orange obstacle block', pos:'36% 50%'},
+    desc:'Terrain-aware MPC + WBC control on the OpenLoong humanoid, validated on a full MuJoCo course — stair ascent and descent plus hurdle crossing, completed with no detected fall. Demo video and control diagrams inside.',
+    tags:['MPC','WBC','MuJoCo','Pinocchio','OpenLoong'],
+    bg:'Walking a humanoid over complex terrain means handling center-of-mass dynamics, contact-force distribution, and whole-body coordination all at once — and the right strategy changes with every step. For our MEAM 5170 group project, we built a terrain-aware control stack on the OpenLoong platform and validated it on a full MuJoCo course: up a flight of stairs, across a summit platform, back down, and over a series of hurdles.',
+    detailHTML: `
+      <h3>Demo video</h3>
+      <figure class="detail-video">
+        <video controls playsinline preload="metadata" poster="assets/c88f5e4ea4.jpg" src="assets/5022715fad.mp4" aria-label="Demo video: OpenLoong humanoid walking up and down stairs and crossing hurdles in MuJoCo"></video>
+        <figcaption>Full-course demo: stair ascent/descent and hurdle crossing in MuJoCo.</figcaption>
+      </figure>
+      <h3>Control architecture</h3>
+      <p>References for the center of mass (CoM), swing foot, and gait/footholds feed two control layers running at very different rates: a model predictive controller (MPC) that plans contact forces, and a whole-body controller (WBC) that stabilizes the body and computes the motor commands. State feedback from MuJoCo closes the loop around both.</p>
+      <ul class="arch-specs" aria-label="Controller rates and horizon">
+        <li>MPC · 200 Hz (5 ms cycle)</li>
+        <li>MPC horizon · 10 steps / 50 ms</li>
+        <li>WBC · 1000 Hz</li>
+      </ul>
+      <h4>MPC — contact-force planning at 200 Hz</h4>
+      <p>The MPC runs every <strong>5&nbsp;ms</strong> on a simplified centroidal model: the robot is reduced to its CoM dynamics driven by foot contact forces. Over a prediction horizon of <strong>10 steps (50&nbsp;ms)</strong>, it optimizes the contact forces at the feet so that the CoM follows the planned CoM trajectory as closely as possible. The cost function weighs two terms against each other — CoM trajectory-tracking error, and how far the contact forces are adjusted away from their nominal values — which keeps the planned forces both effective and smooth. The optimized contact forces are then passed down to the WBC as feedforward, where they enter a joint QP optimization together with the floating-base acceleration.</p>
+      <h4>WBC — whole-body stabilization at 1000 Hz</h4>
+      <p>The WBC runs at <strong>1000&nbsp;Hz</strong> and is responsible for keeping the body stable and computing what the motors actually do. It first uses <strong>null-space projection</strong> to stack tasks in a strict priority order, so the robot's redundant degrees of freedom always serve the higher-priority tasks first:</p>
+      <ul class="points">
+        <li><strong>Stance-foot contact</strong> — the supporting foot stays absolutely stationary on the ground;</li>
+        <li><strong>Body orientation</strong> — the torso attitude is held stable;</li>
+        <li><strong>CoM trajectory tracking</strong> — the center of mass follows its reference;</li>
+        <li><strong>Swing-foot trajectory tracking</strong> — the free foot follows its planned path.</li>
+      </ul>
+      <p>Projecting each task into the null space of the ones above it yields the desired accelerations. We then check whether the resulting floating-base acceleration and velocity, combined with the MPC's optimized contact forces, are consistent with the robot's <strong>full dynamics</strong>. If they are not, a QP jointly re-adjusts the floating-base acceleration and the contact forces under floating-base dynamics, normal-force constraints, the friction cone, and full-dynamics consistency. Finally, joint torques are computed from the adjusted solution (inverse kinematics / inverse dynamics) and executed through a PVT (position–velocity–torque) joint servo in MuJoCo.</p>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/62f4583a23.png" aria-label="Enlarge the control architecture diagram">
+          <img src="assets/62f4583a23.png" alt="Control architecture diagram: CoM, swing-foot, and gait references feed an MPC contact-force planner and a WBC whole-body coordinator, whose joint commands drive a PVT servo on the humanoid in MuJoCo" loading="lazy" />
+        </button>
+        <figcaption>Terrain-aware locomotion stack — MPC contact-force planning, WBC whole-body coordination, PVT joint servo. Tap to enlarge.</figcaption>
+      </figure>
+      <h3>Terrain-aware state machine</h3>
+      <p>A terrain oracle in MuJoCo provides noiseless geometry — step heights and hurdle bounds — to an obstacle-aware planner that switches control modes by terrain. Stair ascent runs a dedicated ascent MPC + WBC; on flat ground and the summit platform, the native OpenLoong controller takes over; descent lowers the pelvis early before stepping down. At a hurdle, the robot slows and aligns, then pauses the MPC and crosses foot by foot under direct WBC control, before resetting the gait and resuming normal walking.</p>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/eb20fb6569.png" aria-label="Enlarge the terrain-aware state machine diagram">
+          <img src="assets/eb20fb6569.png" alt="State machine diagram: a MuJoCo terrain oracle feeds an obstacle-aware planner switching between ascent, flat summit, descent, hurdle approach, hurdle crossing with WBC and MPC off, and walk recovery" loading="lazy" />
+        </button>
+        <figcaption>Mode switching by terrain — including hurdle crossing under direct WBC with the MPC paused. Tap to enlarge.</figcaption>
+      </figure>
+      <p>Each terrain gets its own stepping strategy. <strong>Ascent:</strong> footholds keep the whole sole at least 15&nbsp;mm from the tread edge and riser, the swing foot lifts vertically first, and a DCM gate checks balance before each step. <strong>Descent:</strong> the swing moves horizontally first, with the CoM lowered early so the body is already settled before stepping down. <strong>Hurdles:</strong> approach-then-lift gating — the robot aligns and stabilizes in front of the obstacle before committing to the crossing step.</p>
+      <h3>Implementation — my part: the hurdle crossing</h3>
+      <p>Within the team, I led the <strong>hurdle-crossing task</strong>. Rather than one continuous motion, I designed the crossing as a <strong>sequenced-stage routine</strong> — a chain of well-defined stages, each with its own entry condition and completion check — so the same procedure can be reused obstacle after obstacle.</p>
+      <p>It starts before the hurdle: the walking step length is <strong>smoothly shortened</strong> on approach, so the robot reliably arrives inside a predefined safe crossing-entry range instead of depending on wherever its stride happens to land — this is what makes the routine repeatable. From the obstacle geometry and the robot's current state, we then generate <strong>parameterized swing-foot and CoM trajectories</strong> for the crossing.</p>
+      <p>The crossing itself shifts the CoM laterally to the left first, unloading the right foot, which then steps over the obstacle. For that swing-foot trajectory, I designed the motion <strong>separately in the x (forward) and z (height) directions</strong> from the obstacle geometry: waypoints are placed in each direction and connected with <strong>quintic (fifth-order) smooth trajectories</strong>, then merged into the full path. Splitting the design this way gives direct control over clearance above the obstacle throughout the swing and over the timing of a safe touchdown. Stage transitions are not purely time-based — completion of each stage is judged from <strong>contact-force feedback and CoM acceleration</strong>.</p>
+      <p>Next, the CoM is transferred fully over the right foot and the waist posture is adjusted to free up joint-limit margin. Once single-support balance is confirmed, the left foot is lifted over the obstacle; after it lands, the CoM is recentered between both feet and normal walking resumes.</p>
+      <ol class="stage-grid" aria-label="Hurdle-crossing sequence, stage by stage">
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/1ded900d84.png" aria-label="Enlarge stage 1: approach and safe entry">
+            <img src="assets/1ded900d84.png" alt="Side view of the OpenLoong humanoid walking toward an orange hurdle in MuJoCo" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">1</span><span><b>Approach &amp; safe entry</b> — step length shortens smoothly on approach, settling inside the predefined safe crossing-entry range.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/81b5c23ddd.png" aria-label="Enlarge stage 2: CoM shift onto the left foot">
+            <img src="assets/81b5c23ddd.png" alt="Front view of the humanoid just before an orange hurdle, weight shifted onto its left foot" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">2</span><span><b>CoM shift onto the left foot</b> — weight transfers left, unloading the right foot for the swing.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/1e10a2360f.png" aria-label="Enlarge stage 3: right foot completes the crossing">
+            <img src="assets/1e10a2360f.png" alt="Front view of the humanoid mid-crossing, right foot lifted over the orange hurdle" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">3</span><span><b>Right foot completes the crossing</b> — the right foot clears the obstacle on its quintic x/z trajectory and touches down beyond it.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/90fca69c08.png" aria-label="Enlarge stage 4: support transfer over the right foot">
+            <img src="assets/90fca69c08.png" alt="Front view of the humanoid balancing with arms out while transferring support over the landed foot" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">4</span><span><b>Support transfer</b> — CoM moves fully over the right foot; waist adjusts for joint-limit margin.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/bf9031a5f1.png" aria-label="Enlarge stage 5: left-foot crossing">
+            <img src="assets/bf9031a5f1.png" alt="Side view of the humanoid lifting its trailing leg over the orange hurdle in single support" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">5</span><span><b>Left foot over</b> — once single-support balance is confirmed, the left foot clears the obstacle.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/021862480f.png" aria-label="Enlarge stage 6: recenter the CoM between both feet">
+            <img src="assets/021862480f.png" alt="Front view of the humanoid standing beyond the hurdle with both feet back on the ground" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">6</span><span><b>Recenter</b> — CoM returns to between both feet after touchdown.</span></figcaption>
+        </figure></li>
+        <li><figure class="stage">
+          <button type="button" class="zoom" data-zoom="assets/4a2c65cca1.png" aria-label="Enlarge stage 7: walking recovery">
+            <img src="assets/4a2c65cca1.png" alt="Front view of the humanoid walking on past the hurdle, gait resumed" loading="lazy" />
+          </button>
+          <figcaption><span class="stage-no">7</span><span><b>Walking recovery</b> — normal gait resumes, ready for the next obstacle.</span></figcaption>
+        </figure></li>
+      </ol>
+      <p>In summary, we designed a <strong>staged crossing routine</strong> with swing-foot trajectories and CoM transfer parameterized by obstacle geometry and robot state, and retuned the WBC feedback gains and task priorities per stage — achieving stable, continuous crossing of hurdles up to <strong>25&nbsp;cm</strong>.</p>
+      <h3>Results</h3>
+      <div class="result-box">
+        <ul>
+          <li><b>Full course completed with no fall</b> — 10 steps up, across the summit, and 10 steps down, then over the hurdles.</li>
+          <li>Peak base tilt stayed <b>under 5°</b> throughout: 4.5° on ascent, 3.3° on the summit, 2.9° on descent.</li>
+          <li>Stairs with riser height up to <b>11&nbsp;cm</b> and tread depth up to <b>55&nbsp;cm</b>.</li>
+          <li>Hurdles up to <b>25&nbsp;cm</b> cleared in every trial — six evenly spaced 25-cm obstacles.</li>
+          <li>Smooth handoffs between the stair, flat-ground, and hurdle controllers.</li>
+        </ul>
+      </div>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/bdc2ca0139.png" aria-label="Enlarge the foot trajectory plot">
+          <img src="assets/bdc2ca0139.png" alt="Plot of right and left foot ankle-height trajectories over the full 10-up, summit, 10-down stair traversal, commanded reference versus measured, with swing-start and touchdown markers" loading="lazy" />
+        </button>
+        <figcaption>Foot trajectories over the full 10-up / 10-down stair traversal (commanded vs measured). Tap to enlarge.</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/eb94dc4ae3.png" aria-label="Enlarge the leading-foot clearance plot">
+          <img src="assets/eb94dc4ae3.png" alt="Plot of the right leading foot clearing a 25 cm obstacle: sagittal ankle path plus x and z tracking during the active swing, commanded versus measured" loading="lazy" />
+        </button>
+        <figcaption>Leading-foot clearance over a 25&nbsp;cm obstacle (active-swing RMSE: x 23.1&nbsp;mm, z 11.1&nbsp;mm). Tap to enlarge.</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <button type="button" class="zoom" data-zoom="assets/38ae4e6683.png" aria-label="Enlarge the whole-body CoM tracking plot">
+          <img src="assets/38ae4e6683.png" alt="Plot of whole-body center-of-mass x, y, and z tracking during the first obstacle crossing, commanded reference versus measured across the prepare, swing, landing, and transfer phases" loading="lazy" />
+        </button>
+        <figcaption>Whole-body CoM tracking during the first obstacle crossing. Tap to enlarge.</figcaption>
+      </figure>
+      <p>One honest limitation: the planner currently relies on exact MuJoCo terrain geometry. Future work is replanning from uncertain terrain estimates, so the same stack can run on perception instead of ground truth.</p>`
+  },
+  {
+    id:'roboracer', kind:'project', section:'projects',
+    when:'Feb – May 2026 · XLab, University of Pennsylvania',
+    title:'RoboRacer Competition: MPC and PPO-Based Overtaking Policy',
+    org:'XLab, University of Pennsylvania · F1TENTH autonomous racing',
+    img:{src:'assets/d4a993779d.jpg', alt:'A small autonomous race car on an indoor track lined with yellow tube barriers', pos:'50% 72%'},
+    desc:'A ROS 2 F1TENTH autonomous-driving system — Pure Pursuit + MPC trajectory tracking and LiDAR-based RRT* local planning for real-time obstacle avoidance — plus an end-to-end PPO overtaking policy, deployed from simulation onto the real car.',
+    tags:['ROS 2','MPC','PPO','RRT*','Sim-to-Real'],
+    bg:'RoboRacer (F1TENTH) racing demands path tracking, real-time avoidance, and overtaking opponents at speed. This project combines classical control with reinforcement learning: MPC for stable trajectory tracking, PPO for end-to-end overtaking decisions.',
+    points:[
+      '<strong>Autonomous-driving stack:</strong> built an F1TENTH system on ROS 2 combining Pure Pursuit and MPC for trajectory tracking, with LiDAR-based RRT* local planning for real-time obstacle avoidance.',
+      '<strong>End-to-end PPO overtaking:</strong> trained a PPO policy that maps vehicle observations directly to speed and steering commands, handling avoidance, line choice, and overtaking around opponent cars.',
+      '<strong>Simulation to real car:</strong> deployed and validated the policy from simulation training onto the physical race car.'
+    ],
+    result:'Overtaking success of <b>85%+</b> in simulation and <b>60%</b> in the real world — a complete sim-to-real loop.'
+  },
+  {
+    id:'crazyflie', kind:'project', section:'projects',
+    when:'Feb – Apr 2026 · University of Pennsylvania',
+    title:'Crazyflie Quadrotor Motion Planning and Trajectory Tracking Control',
+    org:'Crazyflie 2.0 · Penn Engineering',
+    img:{src:'assets/50be33c2ed.jpg', alt:'Close-up of a Crazyflie nano quadrotor with four propellers', pos:'50% 50%'},
+    desc:'A nonlinear SE(3) geometric controller for the Crazyflie 2.0 tracking desired pose trajectories; Dijkstra/A* search on 3D occupancy grids with polynomial interpolation and QP trajectory smoothing for collision-free flight in confined spaces.',
+    tags:['SE(3) control','A*','QP optimization','Trajectory planning'],
+    bg:'Flying a small quadrotor through tight, cluttered spaces couples planning and control tightly: trajectories must be collision-free and dynamically trackable. This project connects the full chain — planning, smoothing, tracking — on the Crazyflie 2.0.',
+    points:[
+      '<strong>SE(3) geometric control:</strong> designed and implemented an SE(3) nonlinear geometric controller for the Crazyflie 2.0, stably tracking desired position and attitude trajectories.',
+      '<strong>3D path planning:</strong> Dijkstra/A* search over a 3D occupancy-grid map to generate collision-free paths.',
+      '<strong>Trajectory smoothing:</strong> polynomial interpolation with QP-based smoothing to produce trajectories the quadrotor can actually fly.'
+    ],
+    result:'Planning, trajectory tracking, and closed-loop control integrated end to end — planned trajectories execute stably in <b>tight, cluttered real environments</b>.'
+  },
+  {
+    id:'franka', kind:'project', section:'projects',
+    when:'Nov – Dec 2025 · University of Pennsylvania',
+    title:'Vision-Based Grasping and Stacking with 7-DoF Franka Robotic Arm',
+    org:'Franka arm · Penn Engineering',
+    img:{src:'assets/95eceda1a4.jpg', alt:'Simulation of a Franka robotic arm beside a rotating platform with yellow blocks', pos:'50% 50%'},
+    desc:'OpenCV pose estimation with numerical IK and a secondary joint-centering task, grasping and stacking blocks on stationary and rotating platforms; APF + RRT motion planning for reliable obstacle avoidance.',
+    tags:['OpenCV','Numerical IK','RRT','APF','Gazebo'],
+    bg:'Vision-based grasping with a redundant arm means solving inverse kinematics while minding joint configuration and collisions — and a rotating platform adds timing and pose-estimation pressure. This project built the full perception-to-planning grasping and stacking system on a 7-DOF Franka.',
+    points:[
+      '<strong>Vision pose estimation:</strong> OpenCV-based target pose estimation feeding inverse kinematics for grasping and stacking blocks on both static and dynamically rotating platforms.',
+      '<strong>Redundant IK:</strong> numerical IK for the redundant arm with a joint-centering secondary task, balancing end-effector constraints, joint stability, and self-collision avoidance.',
+      '<strong>Motion planning &amp; avoidance:</strong> artificial potential fields (APF) and RRT sampling-based planning for obstacle avoidance.'
+    ],
+    result:'Stable obstacle avoidance and goal-configuration reaching in randomized Gazebo scenes, completing grasping and stacking on <b>static and rotating platforms</b>.'
+  },
+  {
+    id:'pinn', kind:'project', section:'projects',
+    when:'Apr – Nov 2024 · Institute for Machine Tools and Industrial Management, TUM',
+    title:'Physics-Informed Neural Networks for Temperature Field Prediction in PBF-LB/M',
+    org:'Institute for Machine Tools and Industrial Management, Technical University of Munich',
+    img:{src:'assets/9bed52128b.png', alt:'Diagram of a physics-informed neural network: fully-connected layers, automatic differentiation, and PDE, initial-condition, boundary-condition and data loss terms', contain:true},
+    desc:'A PyTorch physics-informed neural network predicting temperature evolution in 2D irregular geometries for laser powder-bed fusion (PBF-LB/M) — 98% accuracy in the melt-pool region and 85% at the boundary; VAE integration improved boundary accuracy by 2–5%, and transfer learning cut prediction time to 10% of full retraining.',
+    tags:['PINN','VAE','PyTorch','Transfer learning'],
+    bg:'In metal 3D printing, the temperature field decides part quality — but numerical simulation is expensive and geometries keep changing. This research embeds the heat equation into learning with a physics-informed neural network, for fast temperature prediction on irregular domains.',
+    points:[
+      '<strong>PINN temperature prediction:</strong> designed a physics-informed neural network in PyTorch to predict temperature evolution over irregular 2D geometric domains.',
+      '<strong>VAE boundary enhancement:</strong> introduced a variational autoencoder to strengthen geometric boundary features and improve convergence near complex boundaries.',
+      '<strong>Transfer learning:</strong> applied transfer learning between similar geometric domains to reuse the physics already learned.'
+    ],
+    result:'<b>98%</b> prediction accuracy in the melt-pool region and <b>85%</b> at the boundary, with VAE integration improving boundary accuracy by <b>2–5%</b>; transfer learning cut prediction time to <b>10%</b> of full retraining at nearly identical accuracy.'
+  },
+  {
+    id:'mecanum', kind:'project', section:'projects',
+    when:'Aug – Nov 2024 · Institute for Machine Tools and Industrial Management, TUM',
+    title:'Control and Autonomous Navigation of an Omnidirectional Mobile Robot',
+    org:'Institute for Machine Tools and Industrial Management, Technical University of Munich · ESP32-S3',
+    img:{src:'assets/604cf77220.jpg', alt:'CAD render of a transparent four-wheel mecanum omnidirectional robot', pos:'50% 50%'},
+    desc:'A self-built ESP32-S3 four-wheel mecanum robot: independent closed-loop wheel-speed control with encoder feedback, PID and feedforward PWM; Vive Lighthouse + multi-ToF pose estimation, waypoint planning, autonomous obstacle avoidance and closed-loop path tracking.',
+    tags:['ESP32-S3','PID','Sensor fusion','Autonomous navigation'],
+    bg:'A complete mobile-robot project, from hardware to autonomy: an omnidirectional base can strafe and spin in place, but that agility demands precise wheel-speed control and localization.',
+    points:[
+      '<strong>Platform build:</strong> designed and built a four-wheel mecanum omnidirectional robot on ESP32-S3 — motor drives, Hall encoders, ToF distance sensors, and Wi-Fi communication — enabling strafing, in-place rotation, and full omnidirectional motion.',
+      '<strong>Wheel-speed closed loop:</strong> independent wheel-speed control from encoder feedback, combining PID with feedforward PWM for better tracking accuracy and low-speed stability.',
+      '<strong>Fusion localization &amp; navigation:</strong> fused Vive Lighthouse positioning with multi-ToF ranging for pose estimation, heading alignment, waypoint planning, autonomous obstacle avoidance, and closed-loop path tracking.'
+    ],
+    result:'A full-stack build — chassis hardware, wheel-speed closed loops, and fusion-based navigation — that <b>avoids obstacles autonomously and tracks planned paths</b> in closed loop.'
+  }
+];
+
+/* ---------- render cards ---------- */
+function cardHTML(e, i){
+  var tags = e.tags.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+  var pill = e.kind === 'internship'
+    ? '<span class="pill">Internship</span>'
+    : '<span class="pill sage">Project</span>';
+  var company = e.company
+    ? '<a class="company-link" href="'+e.company.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+e.company.label+' (opens in a new tab)"><img src="'+e.company.logo+'" alt="'+e.company.alt+'" loading="lazy" /><span>'+e.company.label+' \u2197</span></a>'
+    : '';
+  var media = e.img
+    ? '<figure class="card-media'+(e.img.contain?' contain':'')+'"><img src="'+e.img.src+'" alt="'+e.img.alt+'" loading="lazy"'
+      + (e.img.pos ? ' style="object-position:'+e.img.pos+'"' : '') + ' /></figure>'
+    : '';
+  var cls = 'card row' + (e.featured?' featured':'') + (e.img && i % 2 === 1 ? ' flip' : '') + (e.img ? '' : ' no-media');
+  return '<article class="'+cls+'" data-open="'+e.id+'" tabindex="0" role="button" aria-label="Read more: '+e.title.replace(/&amp;/g,'and')+'">'
+    + media
+    + '<div class="card-body">'
+    + '<span class="card-top">'+pill+'<span class="when">'+e.when+'</span></span>'
+    + '<h3>'+e.title+'</h3>'
+    + '<span class="org">'+e.org+'</span>'
+    + company
+    + '<span class="desc">'+e.desc+'</span>'
+    + '<ul class="tags">'+tags+'</ul>'
+    + '<span class="more">Read more <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+    + '</div>'
+    + '</article>';
+}
+document.getElementById('internship-cards').innerHTML =
+  ENTRIES.filter(function(e){return e.section==='internships';}).map(cardHTML).join('');
+document.getElementById('project-cards').innerHTML =
+  ENTRIES.filter(function(e){return e.section==='projects';}).map(cardHTML).join('');
+
+/* ---------- detail overlay with hash routing ---------- */
+var detail = document.getElementById('detail');
+var detailLayout = document.getElementById('detail-layout');
+var detailToc = document.getElementById('detail-toc');
+var lastFocus = null;
+
+/* in-page table of contents: scrolls inside the overlay, never touches the hash */
+var tocItems = [];
+function tocOffset(){ return window.innerWidth <= 980 ? 150 : 84; }
+function setActiveToc(id){
+  var links = detailToc.querySelectorAll('.toc-link');
+  for(var i=0;i<links.length;i++){
+    var on = links[i].getAttribute('data-toc-target') === id;
+    links[i].classList.toggle('active', on);
+    if(on) links[i].setAttribute('aria-current','true');
+    else links[i].removeAttribute('aria-current');
+  }
+}
+function buildToc(e){
+  tocItems = e.toc || [];
+  if(!tocItems.length){
+    detailLayout.classList.remove('has-toc');
+    detailToc.hidden = true;
+    detailToc.innerHTML = '';
+    return;
+  }
+  detailLayout.classList.add('has-toc');
+  detailToc.innerHTML = '<p class="toc-label">on this page</p><ul>'
+    + tocItems.map(function(item){
+        var text = item.short
+          ? '<span class="toc-full">'+item.label+'</span><span class="toc-short">'+item.short+'</span>'
+          : item.label;
+        return '<li><button type="button" class="toc-link" data-toc-target="'+item.id+'">'+text+'</button></li>';
+      }).join('')
+    + '</ul>';
+  detailToc.hidden = false;
+  setActiveToc(tocItems[0].id);
+}
+detailToc.addEventListener('click', function(ev){
+  var link = ev.target.closest ? ev.target.closest('[data-toc-target]') : null;
+  if(!link) return;
+  var id = link.getAttribute('data-toc-target');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(id === '__top'){
+    detail.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+    setActiveToc(id);
+    return;
+  }
+  var target = document.getElementById(id);
+  if(!target) return;
+  var top = target.getBoundingClientRect().top - detail.getBoundingClientRect().top
+    + detail.scrollTop - tocOffset();
+  detail.scrollTo({top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth'});
+  setActiveToc(id);
+  target.focus({preventScroll:true});
+});
+var tocTicking = false;
+detail.addEventListener('scroll', function(){
+  if(!tocItems.length || detailToc.hidden || tocTicking) return;
+  tocTicking = true;
+  requestAnimationFrame(function(){
+    tocTicking = false;
+    var threshold = detail.scrollTop + tocOffset() + 48;
+    var current = tocItems[0].id;
+    for(var i=0;i<tocItems.length;i++){
+      if(tocItems[i].id === '__top') continue;
+      var el = document.getElementById(tocItems[i].id);
+      if(!el) continue;
+      var elTop = el.getBoundingClientRect().top - detail.getBoundingClientRect().top + detail.scrollTop;
+      if(elTop <= threshold) current = tocItems[i].id;
+    }
+    if(detail.scrollTop + detail.clientHeight >= detail.scrollHeight - 4){
+      current = tocItems[tocItems.length - 1].id;
+    }
+    setActiveToc(current);
+  });
+}, {passive:true});
+
+function findEntry(id){
+  for(var i=0;i<ENTRIES.length;i++){ if(ENTRIES[i].id===id) return ENTRIES[i]; }
+  return null;
+}
+function openDetail(id, push){
+  var e = findEntry(id);
+  if(!e) return;
+  document.getElementById('detail-kind').textContent =
+    e.kind === 'internship' ? 'internship story' : 'project story';
+  document.getElementById('detail-when').textContent = e.when;
+  document.getElementById('detail-title').innerHTML = e.title;
+  document.getElementById('detail-org').textContent = e.org;
+  document.getElementById('detail-company').innerHTML = e.company
+    ? '<a class="company-link" href="'+e.company.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+e.company.label+' (opens in a new tab)"><img src="'+e.company.logo+'" alt="'+e.company.alt+'" /><span>'+e.company.label+' \u2197</span></a>'
+    : '';
+  document.getElementById('detail-tags').innerHTML =
+    e.tags.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+  var photo = document.getElementById('detail-photo');
+  var photoImg = document.getElementById('detail-img');
+  if(e.img && !e.detailHTML){
+    photo.hidden = false;
+    photo.className = 'detail-photo' + (e.img.contain ? ' contain' : '');
+    photoImg.src = e.img.src;
+    photoImg.alt = e.img.alt;
+    photoImg.style.objectPosition = e.img.pos || '50% 50%';
+  } else {
+    photo.hidden = true;
+    photoImg.removeAttribute('src');
+    photoImg.alt = '';
+  }
+  document.getElementById('detail-bg').textContent = e.bg;
+  var custom = document.getElementById('detail-custom');
+  var standard = document.getElementById('detail-default');
+  if(e.detailHTML){
+    custom.innerHTML = e.detailHTML;
+    custom.hidden = false;
+    standard.hidden = true;
+  } else {
+    custom.innerHTML = '';
+    custom.hidden = true;
+    standard.hidden = false;
+    document.getElementById('detail-points').innerHTML =
+      e.points.map(function(p){ return '<li>'+p+'</li>'; }).join('');
+    document.getElementById('detail-result').innerHTML = e.result;
+  }
+  buildToc(e);
+  detail.hidden = false;
+  detail.classList.add('open');
+  detail.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if(push !== false && location.hash !== '#detail-'+id){
+    history.pushState({detail:id}, '', '#detail-'+id);
+  }
+  document.getElementById('detail-back').focus({preventScroll:true});
+}
+function closeDetail(){
+  var video = detail.querySelector('video');
+  if(video) video.pause();
+  closeLightbox();
+  detail.classList.remove('open');
+  detail.hidden = true;
+  document.body.style.overflow = '';
+  if(lastFocus){ lastFocus.focus({preventScroll:true}); lastFocus = null; }
+}
+
+document.addEventListener('click', function(ev){
+  if(ev.target.closest && ev.target.closest('a')) return;
+  var btn = ev.target.closest ? ev.target.closest('[data-open]') : null;
+  if(btn){ lastFocus = btn; openDetail(btn.getAttribute('data-open')); }
+});
+document.addEventListener('keydown', function(ev){
+  if((ev.key === 'Enter' || ev.key === ' ') && ev.target.hasAttribute && ev.target.hasAttribute('data-open')){
+    ev.preventDefault();
+    lastFocus = ev.target;
+    openDetail(ev.target.getAttribute('data-open'));
+  }
+});
+document.getElementById('detail-back').addEventListener('click', function(){
+  if(location.hash.indexOf('#detail-') === 0){ history.back(); }
+  else { closeDetail(); }
+});
+/* enlarged diagram viewer */
+var lightbox = document.getElementById('lightbox');
+var lightboxImg = document.getElementById('lightbox-img');
+var lastZoomBtn = null;
+function openLightbox(src, alt, btn){
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || '';
+  lightbox.hidden = false;
+  lastZoomBtn = btn || null;
+  document.getElementById('lightbox-close').focus({preventScroll:true});
+}
+function closeLightbox(){
+  if(lightbox.hidden) return;
+  lightbox.hidden = true;
+  lightboxImg.removeAttribute('src');
+  lightboxImg.alt = '';
+  if(lastZoomBtn){ lastZoomBtn.focus({preventScroll:true}); lastZoomBtn = null; }
+}
+document.addEventListener('click', function(ev){
+  var zoomBtn = ev.target.closest ? ev.target.closest('[data-zoom]') : null;
+  if(zoomBtn){
+    var img = zoomBtn.querySelector('img');
+    openLightbox(zoomBtn.getAttribute('data-zoom'), img ? img.alt : '', zoomBtn);
+  }
+});
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', function(ev){
+  if(ev.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Escape') return;
+  if(!lightbox.hidden){ closeLightbox(); return; }
+  if(detail.classList.contains('open')){
+    if(location.hash.indexOf('#detail-') === 0){ history.back(); }
+    else { closeDetail(); }
+  }
+});
+window.addEventListener('hashchange', function(){
+  var m = location.hash.match(/^#detail-(.+)$/);
+  if(m){ openDetail(m[1], false); }
+  else if(detail.classList.contains('open')){ closeDetail(); }
+});
+/* deep link on load */
+(function(){
+  var m = location.hash.match(/^#detail-(.+)$/);
+  if(m && findEntry(m[1])) openDetail(m[1], false);
+})();
+</script>
+</body>
+</html>
